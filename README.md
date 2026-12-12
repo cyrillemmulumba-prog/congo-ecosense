@@ -15,9 +15,11 @@ Le graphique de perte de couvert arboré lit le fichier `donnees.json` :
 - `src` : la source
 - `maj` : la date de mise à jour
 
-Le fichier fourni est volontairement vide : aucune série de perte de couvert arboré n'a encore été téléchargée. Le graphique reste donc en préparation jusqu'à l'ajout de données vérifiées.
+La série intégrée couvre 2001 à 2025 et figure aussi dans `donnees-ngandajika-gfw.csv`. Elle a été interrogée le 12 décembre 2026 dans l'API Global Forest Watch : UMD Tree Cover Loss v1.13, seuil de couvert arboré de 30 % en 2000. Le calcul utilise la géométrie ADM2 de Ngandajika (référentiel géographique commun OCHA RDC, millésime 2019) publiée par geoBoundaries.
 
-Pour mettre à jour, remplacer ce fichier à partir du CSV téléchargé sur Global Forest Watch, puis publier le changement.
+La perte de couvert arboré détectée par satellite ne signifie pas automatiquement une déforestation permanente. Les mesures sont des estimations surfaciques et dépendent du jeu de données, du seuil et de la limite administrative retenue.
+
+Pour mettre à jour, remplacer `donnees.json` avec la nouvelle série annuelle, puis publier le changement. Garder `ans` et `ha` alignés : chaque valeur de `ha` correspond à l'année au même rang dans `ans`.
 
 ## Publier avec GitHub Pages
 
@@ -35,5 +37,6 @@ Pour mettre à jour, remplacer ce fichier à partir du CSV téléchargé sur Glo
 
 ## Sources
 
-- Limites administratives : geoBoundaries (licence ouverte)
-- Perte de couvert arboré : Global Forest Watch
+- Perte de couvert arboré : [Global Forest Watch Data API, jeu UMD Tree Cover Loss](https://data-api.globalforestwatch.org/dataset/umd_tree_cover_loss/v1.13/metadata)
+- Limite ADM2 de Ngandajika : [geoBoundaries, RDC ADM2](https://www.geoboundaries.org/api/current/gbOpen/COD/ADM2/), référentiel OCHA RDC, millésime 2019
+- Export tabulaire livré : `donnees-ngandajika-gfw.csv`
