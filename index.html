@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Congo EcoSense</title>
+<meta name="claude:search" content="Site de présentation d'un projet environnemental en République démocratique du Congo qui combine images satellites, capteurs au sol et intelligence artificielle pour suivre les forêts, les sols et les rivières. On y lit la zone pilote, les quatre volets, le plan de la phase 1 et la méthode de mesure du carbone, avec une carte interactive des provinces et territoires et un graphique de perte de couvert arboré mis à jour par import de données. Illustration d'un paysage de savane avec forêt-galerie, rivière, station de mesure et satellite, dans des verts profonds et des ocres.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1612);--ink:light-dark(#14201b,#e8efe9);--soft:light-dark(#4d5c55,#a9b8b0);
+--forest:#0f3b2e;--forest2:light-dark(#e7f0ea,#13261f);--ochre:#e9b949;--lat:#c4552d;--river:#2f7fa3;--line:light-dark(#d9e2dc,#24352d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(36px,5.5vw,56px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+h3{font-size:20px;font-weight:800;line-height:1.2}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--forest);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
+nav b{font-family:Archivo;font-weight:800;font-size:18px;flex:none}
+nav .scroll{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+nav .scroll a{flex:none;text-decoration:none;opacity:.85;padding:14px 0;font-size:15px}
+nav .scroll a:hover,nav .scroll a:focus-visible{opacity:1;text-decoration:underline}
+.hero{background:var(--forest);color:#fff;padding-top:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:18px;color:#d6e6dc}
+.tag{display:inline-block;background:var(--ochre);color:#1d1606;font-weight:600;font-size:14px;padding:4px 12px;border-radius:99px;margin-bottom:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:600;text-decoration:none;background:var(--ochre);color:#1d1606}
+.btn.alt{background:transparent;color:#fff;border:2px solid #ffffff66}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.art svg{width:100%;height:auto;display:block;border-radius:14px}
+.q{background:var(--ochre);color:#1d1606}
+.q .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.q h3{font-size:22px}
+.q p{margin:0;color:#3b2f0d}
+.zone .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.facts div{background:var(--bg);padding:18px}
+.facts strong{display:block;font-family:Archivo;font-weight:800;font-size:clamp(24px,3vw,32px);color:var(--forest);line-height:1.1}
+:root[data-theme=dark] .facts strong{color:var(--ochre)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .facts strong{color:var(--ochre)}}
+.facts span{color:var(--soft);font-size:15px}
+.note{font-size:15px;color:var(--soft)}
+.vol{background:var(--forest2)}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);margin-top:24px}
+.v{background:var(--bg);border-radius:14px;padding:24px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start}
+.v svg{width:56px;height:56px}
+.v p{margin:0;color:var(--soft)}
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps time{font-family:Archivo;font-weight:800;color:var(--lat)}
+.steps p{margin:0;color:var(--soft)}
+.carb{background:var(--forest);color:#fff}
+.carb .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.carb p{color:#d6e6dc}
+.eq{background:#0a2a20;border-radius:14px;padding:28px;font-family:Archivo;font-size:clamp(22px,3vw,32px);text-align:center}
+.eq small{display:block;font-family:"Source Sans 3";font-size:15px;text-align:left;margin-top:18px;color:#c4d6cb;line-height:1.7}
+.eq em{font-style:normal;color:var(--ochre)}
+.res .box{border:2px dashed var(--line);border-radius:14px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.src{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.src li{padding-left:18px;position:relative}
+.src li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--lat)}
+.status{display:inline-block;background:var(--lat);color:#fff;font-weight:600;font-size:14px;padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.map{background:var(--forest2)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(16px,2.5vw,28px);margin-top:20px;align-items:start}
+.mapbox{background:var(--bg);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-bottom:1px solid var(--line)}
+.tools .sp{flex:1}
+.tools button{min-height:44px;min-width:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+.tools button.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.tools button:focus-visible,.map path:focus-visible{outline:3px solid var(--lat);outline-offset:2px}
+#map{display:block;width:100%;aspect-ratio:1/0.92;touch-action:none;cursor:grab;background:light-dark(#eef4f0,#0f1d18)}
+#map path{fill:light-dark(#cfe1d5,#22402f);stroke:var(--bg);stroke-width:1.2;vector-effect:non-scaling-stroke;cursor:pointer}
+#map path:hover{fill:light-dark(#a9cdb6,#2f5a42)}
+#map path.hl{fill:var(--ochre)}
+#map path.sel{stroke:var(--lat);stroke-width:3}
+#map text{font-family:"Source Sans 3",sans-serif;font-weight:600;fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:var(--bg)}
+#map circle{fill:var(--lat);stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+.card{background:var(--bg);border-radius:14px;padding:22px;border:1px solid var(--line)}
+.card strong{display:block;font-family:Archivo;font-weight:800;font-size:28px;color:var(--lat);line-height:1.1;margin-bottom:4px}
+.card dl{margin:14px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px}
+.card dt{color:var(--soft)}.card dd{margin:0;font-weight:600}
+#chart svg{width:100%;height:260px;display:block}
+#chart .bar{fill:var(--lat)}
+#chart text{font:13px "Source Sans 3",sans-serif;fill:var(--soft)}
+.file{position:relative;cursor:pointer}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.file:focus-within{outline:3px solid var(--lat);outline-offset:2px}
+@media(max-width:820px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+footer{background:#0a2a20;color:#c4d6cb}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer b{color:#fff;font-family:Archivo}
+@media(max-width:820px){
+.hero .wrap,.zone .wrap,.carb .wrap,.res .box{grid-template-columns:minmax(0,1fr)}
+.q .grid,.vgrid{grid-template-columns:minmax(0,1fr)}
+.steps li{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+@media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Congo EcoSense</b><div class="scroll">
+<a href="#zone">Zone pilote</a><a href="#volets">Volets</a><a href="#phase1">Phase 1</a><a href="#carbone">Carbone</a><a href="#carte">Carte</a><a href="#resultats">Données</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="hero band"><div class="wrap">
+<div>
+<span class="tag">Projet pilote · Ngandajika, Lomami, RDC</span>
+<h1>Observer, mesurer, puis restaurer les terres du bassin du Congo</h1>
+<p>Congo EcoSense combine images satellites, capteurs au sol et intelligence artificielle pour suivre les forêts, les sols et les rivières, et pour tester des méthodes de restauration productive sur des terres déjà dégradées.</p>
+<div class="cta"><a class="btn" href="#phase1">Voir la phase 1</a><a class="btn alt" href="#carte">Carte interactive</a></div>
+</div>
+<div class="art" aria-label="Illustration : savane avec forêt-galerie le long d'une rivière, une station de mesure et un satellite">
+<svg viewBox="0 0 600 440" role="img">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c35a"/><stop offset="1" stop-color="#f8e3a6"/></linearGradient>
+<linearGradient id="riv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f7fa3"/><stop offset="1" stop-color="#5fb0cf"/></linearGradient>
+</defs>
+<rect width="600" height="440" fill="url(#sky)"/>
+<circle cx="470" cy="150" r="46" fill="#fff4d1"/>
+<path d="M0 250 Q120 205 250 232 T600 214 V440 H0Z" fill="#d9b25c"/>
+<path d="M0 286 Q160 248 330 272 T600 262 V440 H0Z" fill="#c99a43"/>
+<path d="M0 316 C80 300 140 330 230 318 S420 300 600 320 V440 H0Z" fill="#b8862f"/>
+<path d="M0 352 C120 332 200 366 300 354 S470 330 600 348 L600 380 C470 364 380 392 300 386 S110 368 0 388Z" fill="url(#riv)"/>
+<g fill="#1f5a3f">
+<ellipse cx="40" cy="336" rx="34" ry="24"/><ellipse cx="92" cy="330" rx="30" ry="26"/><ellipse cx="150" cy="340" rx="36" ry="24"/><ellipse cx="214" cy="334" rx="32" ry="26"/><ellipse cx="276" cy="342" rx="30" ry="22"/><ellipse cx="360" cy="330" rx="34" ry="24"/><ellipse cx="430" cy="322" rx="30" ry="26"/><ellipse cx="500" cy="328" rx="36" ry="24"/><ellipse cx="566" cy="326" rx="34" ry="26"/>
+</g>
+<g fill="#2b7350">
+<ellipse cx="60" cy="326" rx="22" ry="14"/><ellipse cx="180" cy="328" rx="22" ry="13"/><ellipse cx="386" cy="320" rx="20" ry="13"/><ellipse cx="530" cy="316" rx="22" ry="13"/>
+</g>
+<path d="M0 392 C140 376 220 404 330 398 S500 380 600 392 V440 H0Z" fill="#9e6f27"/>
+<g transform="translate(110 238)"><rect x="-3" y="0" width="6" height="40" fill="#5b3d1c"/><ellipse cx="0" cy="-4" rx="28" ry="10" fill="#3d6b3a"/></g>
+<g transform="translate(330 250)"><rect x="-3" y="0" width="6" height="34" fill="#5b3d1c"/><ellipse cx="0" cy="-3" rx="24" ry="9" fill="#3d6b3a"/></g>
+<g transform="translate(470 290)">
+<rect x="-2" y="-70" width="4" height="74" fill="#3a3f3c"/>
+<rect x="-18" y="-70" width="36" height="5" fill="#3a3f3c"/>
+<circle cx="-18" cy="-74" r="5" fill="#c4552d"/><circle cx="18" cy="-74" r="5" fill="#c4552d"/>
+<rect x="-12" y="-44" width="24" height="18" rx="2" fill="#f2f2ee"/><rect x="-12" y="-44" width="24" height="5" fill="#d4d6cf"/>
+<path d="M-22 -20 L22 -30" stroke="#1d2b4a" stroke-width="9"/>
+<ellipse cx="0" cy="6" rx="22" ry="4" fill="#00000030"/>
+</g>
+<g transform="translate(140 80) rotate(-18)">
+<rect x="-14" y="-10" width="28" height="20" rx="3" fill="#e8eaee"/><rect x="-14" y="-10" width="28" height="6" fill="#c9cdd5"/>
+<rect x="-62" y="-7" width="42" height="14" fill="#1d2b4a"/><rect x="20" y="-7" width="42" height="14" fill="#1d2b4a"/>
+<path d="M-62 0 H-20 M20 0 H62" stroke="#3c5285" stroke-width="1.5"/>
+</g>
+<path d="M150 104 L250 300" stroke="#fff" stroke-width="2" stroke-dasharray="5 7" opacity=".8"/>
+<path d="M150 104 L360 300" stroke="#fff" stroke-width="2" stroke-dasharray="5 7" opacity=".8"/>
+<g font-family="Source Sans 3, sans-serif" font-size="15" font-weight="600" fill="#14201b">
+<text x="176" y="62">Satellite Sentinel-2</text>
+<text x="436" y="194">Station de mesure</text>
+<text x="24" y="425" fill="#fff">Forêt-galerie et rivière</text>
+<text x="40" y="226">Savane</text>
+</g>
+</svg>
+</div>
+</div></header>
+
+<section class="q band"><div class="wrap grid">
+<div><h3>Comment observer ?</h3><p>Mesurer les changements de couvert végétal, de sols et de rivières avec des données ouvertes et vérifiables.</p></div>
+<div><h3>Comment restaurer ?</h3><p>Tester des cultures et des espèces qui restaurent les terres dégradées tout en créant une activité productive.</p></div>
+<div><h3>Comment mesurer le carbone ?</h3><p>Quantifier le carbone réellement stocké dans la biomasse et les sols, avant toute idée de valorisation.</p></div>
+</div></section>
+
+<section id="zone" class="zone band"><div class="wrap">
+<div>
+<h2>Ngandajika : une mosaïque de savanes et de forêts-galeries</h2>
+<p>Le territoire de Ngandajika, dans la province de Lomami, n'est pas une forêt dense. C'est une mosaïque de savanes, de champs et de forêts-galeries le long des cours d'eau. Le projet y étudie donc surtout la dégradation des terres et des galeries forestières, et la restauration productive des sols.</p>
+<p>La zone accueille un centre de recherche de l'INERA, l'institut national de recherche agronomique de la RDC, qui mène des essais sur le manioc, le maïs, le niébé et la fertilité des sols. C'est le partenaire scientifique envisagé pour les parcelles d'essai.</p>
+<p class="note">Partenariat envisagé, non encore établi.</p>
+</div>
+<div class="facts">
+<div><strong>Lomami</strong><span>Province, RDC</span></div>
+<div><strong>≈ 750 m</strong><span>Altitude du centre de recherche</span></div>
+<div><strong>6°48′ S</strong><span>Latitude</span></div>
+<div><strong>23°57′ E</strong><span>Longitude</span></div>
+<div><strong>2</strong><span>Saisons des pluies par an</span></div>
+<div><strong>Savane</strong><span>Milieu dominant</span></div>
+</div>
+</div></section>
+
+<section id="volets" class="vol band"><div class="wrap">
+<h2>Un seul programme, quatre volets qui se répondent</h2>
+<p>Chaque volet produit des données utiles aux autres : les satellites montrent où agir, les parcelles montrent ce qui fonctionne, les capteurs le vérifient sur place, et la mesure du carbone en chiffre l'effet.</p>
+<div class="vgrid" id="vgrid"></div>
+</div></section>
+
+<section id="phase1" class="band"><div class="wrap">
+<h2>Phase 1 : petite, réelle et vérifiable</h2>
+<p>La première phase reste volontairement limitée à la zone pilote. Le but est de produire des résultats concrets avant d'étendre le projet.</p>
+<ol class="steps" id="steps"></ol>
+</div></section>
+
+<section id="carbone" class="carb band"><div class="wrap">
+<div>
+<h2>Le carbone se mesure en net, pas en brut</h2>
+<p>Une tonne de fourrage récolté n'est pas une tonne de CO₂ durablement stockée : quand il est consommé ou se décompose, une grande partie de son carbone retourne dans l'atmosphère. Le projet mesure donc les variations réelles des stocks, dans la biomasse aérienne, les racines et les sols, en comparant des parcelles d'essai à des parcelles témoins.</p>
+<p>Les crédits carbone ne sont pas présentés comme un revenu garanti. Toute valorisation éventuelle devra suivre une méthodologie reconnue et le cadre de la RDC, notamment l'ordonnance-loi n° 26/016 du 7 septembre 2026 sur le marché du carbone, qui crée un registre national.</p>
+</div>
+<div class="eq">CO₂e net = ΔC × 44/12 − <em>E</em> − <em>F</em>
+<small>ΔC : hausse mesurée des stocks de carbone<br>44/12 : conversion du carbone en CO₂<br><em>E</em> : émissions causées par le projet<br><em>F</em> : fuites et autres déductions</small></div>
+</div></section>
+
+<section id="carte" class="map band"><div class="wrap">
+<h2>Carte interactive de la zone pilote</h2>
+<p>Touchez une province ou un territoire pour voir sa fiche. Les limites viennent de geoBoundaries, une base ouverte de limites administratives.</p>
+<div class="mapgrid">
+<div class="mapbox">
+<div class="tools">
+<button id="vDrc" class="on" type="button">RDC</button><button id="vLom" type="button">Province de Lomami</button>
+<span class="sp"></span>
+<button id="zIn" type="button" aria-label="Zoomer">+</button><button id="zOut" type="button" aria-label="Dézoomer">−</button><button id="zReset" type="button">Recentrer</button>
+</div>
+<svg id="map" role="img" aria-label="Carte des provinces de la RDC et des territoires de Lomami"></svg>
+</div>
+<aside class="card" id="info" aria-live="polite"></aside>
+</div>
+</div></section>
+
+<section id="resultats" class="res band"><div class="wrap">
+<h2>Perte de couvert arboré à Ngandajika, année par année</h2>
+<div class="box">
+<div id="chartWrap"><span class="status" id="dStatus">Chargement des données…</span><div id="chart"></div><p class="note" id="dMeta"></p></div>
+<div>
+<h3>Données ouvertes utilisées</h3>
+<ul class="src">
+<li><a href="https://www.globalforestwatch.org/">Global Forest Watch</a> : perte de couvert arboré, alertes et feux</li>
+<li><a href="https://dataspace.copernicus.eu/">Copernicus Sentinel-2</a> : images satellites à 10 m</li>
+<li><a href="https://www.geoboundaries.org/">geoBoundaries</a> : limites administratives</li>
+</ul>
+<div id="imp" hidden>
+<h3>Mettre à jour les données</h3>
+<p class="note">Importez le fichier CSV de perte de couvert téléchargé sur Global Forest Watch. Le graphique se met à jour pour tous les visiteurs.</p>
+<label class="btn file" for="csv">Choisir un fichier CSV<input id="csv" type="file" accept=".csv,text/csv"></label>
+<p class="note" id="impMsg"></p>
+</div>
+</div>
+</div>
+</div></section>
+
+<footer id="contact" class="band"><div class="wrap">
+<div><b>Congo EcoSense</b><br>Projet porté par Cyrille Mukadi Mulumba, Montréal</div>
+<div>Contact : cyrillemmulumba@gmail.com</div>
+</div></footer>
+
+<script>
+{
+const V=[
+["Surveillance des forêts et des rivières","Images satellites, stations météo, capteurs d'humidité des sols et mesures de qualité de l'eau, reliés à une plateforme commune. Des modèles d'IA détectent les changements et les anomalies.",'<circle cx="28" cy="28" r="26" fill="#2f7fa3"/><path d="M10 34 Q28 18 46 34" stroke="#fff" stroke-width="4" fill="none"/><circle cx="28" cy="24" r="5" fill="#e9b949"/>'],
+["Restauration productive","Essais de Maralfalfa sur des terres agricoles déjà dégradées : productivité, valeur du fourrage, matière organique des sols, comparés à des fourrages locaux.",'<circle cx="28" cy="28" r="26" fill="#e9b949"/><path d="M28 46 V18 M28 30 Q18 24 16 14 M28 26 Q38 20 40 10" stroke="#1f5a3f" stroke-width="4" fill="none" stroke-linecap="round"/>'],
+["Reboisement scientifique","Espèces indigènes et bambou, protection des berges, parcelles comparées. Le paulownia, non originaire du Congo, reste exclu de la phase 1.",'<circle cx="28" cy="28" r="26" fill="#2b7350"/><path d="M28 46 V30" stroke="#5b3d1c" stroke-width="4"/><path d="M28 10 L42 32 H14Z" fill="#cfe8d6"/>'],
+["Mesure du carbone","Biomasse aérienne et racinaire, carbone organique du sol, émissions du projet et fuites, mesurés sur parcelles d'essai et parcelles témoins.",'<circle cx="28" cy="28" r="26" fill="#c4552d"/><text x="28" y="35" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="18" fill="#fff">CO₂</text>']
+];
+document.getElementById('vgrid').innerHTML=V.map(v=>`<div class="v"><svg viewBox="0 0 56 56" aria-hidden="true">${v[2]}</svg><div><h3>${v[0]}</h3><p>${v[1]}</p></div></div>`).join('');
+const S=[
+["Hiver 2027","Formation en informatique et cours préalables en physique et en mathématiques."],
+["Hiver 2027","Carte de l'évolution du couvert végétal de Ngandajika depuis 2001, à partir de données satellites ouvertes, publiée sur ce site."],
+["Printemps 2027","Prototype d'IA qui détecte les zones de couvert perdu sur les images Sentinel-2 de la zone pilote."],
+["2027","Prise de contact avec des partenaires scientifiques locaux pour une petite parcelle pilote équipée de capteurs."],
+["Septembre 2027","Baccalauréat en physique-informatique, avec une spécialisation visée en télédétection et en géomatique."]
+];
+document.getElementById('steps').innerHTML=S.map(s=>`<li><time>${s[0]}</time><p>${s[1]}</p></li>`).join('');
+}
+</script>
+<script id="geo" type="application/json">{"drc":{"b":[1220,-1346,3128,539],"p":[["Upper Uele","M2700 -517L2698 -494L2703 -486L2697 -453L2721 -436L2718 -406L2734 -369L2734 -357L2722 -338L2730 -325L2743 -332L2767 -332L2770 -307L2754 -302L2760 -288L2741 -277L2708 -284L2687 -254L2696 -249L2711 -255L2718 -236L2705 -211L2703 -192L2720 -191L2726 -205L2741 -187L2735 -183L2728 -160L2719 -157L2772 -148L2775 -155L2761 -161L2751 -174L2756 -181L2773 -184L2816 -171L2830 -197L2831 -234L2841 -226L2858 -233L2876 -219L2873 -232L2891 -228L2923 -250L2935 -242L2963 -245L2959 -222L2984 -211L2992 -218L2994 -228L3011 -247L3018 -281L3012 -294L3027 -311L3039 -349L3056 -362L3055 -384L3021 -394L3016 -412L3006 -413L2994 -424L2995 -431L2980 -437L2983 -456L2966 -465L2949 -469L2944 -452L2922 -434L2904 -449L2883 -448L2878 -456L2867 -443L2838 -429L2835 -436L2808 -442L2805 -455L2789 -454L2779 -461L2777 -479L2751 -492L2744 -508L2713 -521L2700 -517Z",[2879,-334],91545],["Ituri","M2739 -153L2754 -132L2771 -127L2772 -108L2794 -97L2796 -66L2835 -74L2856 -59L2901 -61L2917 -69L2931 -58L2934 -65L2941 -62L2948 -67L2936 -76L2940 -86L2956 -82L2959 -88L2973 -88L2985 -96L2992 -80L3016 -89L3024 -113L3050 -121L3047 -127L3036 -129L3050 -151L3128 -217L3120 -229L3110 -228L3101 -240L3090 -233L3074 -245L3089 -286L3077 -305L3094 -351L3085 -349L3086 -357L3078 -368L3073 -362L3056 -362L3039 -349L3027 -311L3011 -291L3018 -281L3011 -245L2984 -211L2959 -222L2961 -245L2935 -242L2923 -250L2891 -228L2873 -232L2876 -219L2858 -233L2841 -226L2831 -234L2830 -197L2816 -171L2773 -184L2757 -182L2753 -170L2775 -150L2766 -147L2739 -153Z",[2905,-213],63124],["Tshopo","M2720 -191L2694 -199L2686 -217L2679 -213L2674 -218L2653 -203L2632 -207L2626 -234L2594 -221L2580 -226L2559 -215L2528 -226L2514 -219L2481 -225L2436 -224L2411 -217L2380 -218L2358 -240L2358 -219L2348 -218L2332 -228L2331 -209L2319 -209L2302 -222L2278 -201L2265 -211L2236 -217L2236 -206L2249 -191L2236 -179L2239 -173L2229 -167L2226 -153L2248 -149L2265 -135L2298 -60L2293 -56L2297 -41L2341 21L2311 24L2295 41L2325 41L2325 52L2353 44L2369 55L2359 72L2348 74L2355 97L2385 116L2412 125L2415 133L2432 132L2441 172L2515 175L2511 180L2521 190L2516 198L2540 198L2579 183L2581 141L2596 151L2603 150L2607 142L2602 139L2614 128L2614 101L2624 95L2627 61L2641 46L2609 17L2607 0L2625 9L2660 44L2693 21L2710 26L2722 44L2772 57L2813 20L2812 -9L2818 -16L2806 -31L2804 -45L2773 -57L2796 -66L2796 -95L2772 -108L2769 -129L2754 -132L2735 -156L2719 -157L2728 -160L2735 -183L2741 -186L2736 -198L2726 -205L2720 -191Z",[2563,-20],194434],["Lower Uele","M2700 -517L2687 -504L2677 -511L2648 -505L2616 -526L2606 -519L2597 -525L2590 -517L2553 -539L2536 -531L2533 -504L2515 -503L2506 -493L2496 -499L2472 -489L2453 -508L2446 -510L2444 -506L2438 -511L2434 -506L2440 -503L2427 -494L2396 -487L2396 -481L2383 -483L2359 -476L2338 -459L2317 -474L2301 -476L2297 -484L2290 -481L2286 -471L2278 -471L2270 -448L2259 -448L2262 -437L2255 -422L2243 -413L2276 -399L2277 -390L2289 -385L2315 -389L2351 -380L2336 -361L2317 -368L2304 -355L2267 -345L2258 -316L2276 -312L2283 -302L2302 -307L2306 -303L2295 -277L2288 -279L2290 -272L2305 -257L2330 -246L2336 -256L2363 -239L2364 -230L2380 -218L2481 -225L2514 -219L2528 -226L2559 -215L2580 -226L2594 -221L2626 -234L2632 -207L2653 -203L2674 -218L2679 -213L2686 -217L2694 -199L2704 -194L2705 -211L2718 -236L2711 -255L2696 -249L2687 -254L2708 -284L2741 -277L2760 -288L2754 -302L2770 -307L2767 -332L2743 -332L2730 -325L2722 -338L2734 -357L2734 -369L2718 -406L2721 -436L2697 -453L2703 -486L2698 -494L2700 -517Z",[2538,-366],148634],["Mongala","M2357 -240L2336 -257L2330 -246L2303 -258L2288 -276L2291 -281L2295 -277L2306 -303L2292 -308L2283 -302L2276 -312L2258 -316L2265 -328L2262 -333L2248 -298L2235 -303L2194 -290L2146 -295L2117 -316L2114 -292L2078 -325L2071 -316L2071 -295L2090 -261L2087 -251L2075 -241L2036 -243L2009 -234L1989 -195L1923 -164L1921 -135L1971 -163L2010 -175L2033 -173L2040 -167L2069 -171L2078 -133L2075 -118L2101 -119L2101 -96L2163 -73L2166 -89L2180 -86L2197 -95L2211 -93L2186 -133L2188 -170L2213 -176L2237 -171L2236 -179L2249 -193L2236 -206L2236 -217L2265 -211L2278 -201L2302 -222L2319 -209L2331 -209L2332 -228L2348 -218L2358 -219L2357 -240Z",[2118,-203],56089],["Nord-Ubangi","M2243 -413L2226 -412L2174 -431L2156 -425L2128 -434L2121 -429L2095 -445L2058 -441L2035 -477L1969 -515L1941 -512L1920 -494L1910 -494L1902 -479L1937 -462L1947 -467L1951 -458L1951 -445L1929 -401L1941 -390L1950 -406L1985 -408L2021 -376L2017 -359L2027 -347L2029 -322L2019 -295L2027 -289L2053 -298L2079 -325L2114 -292L2117 -316L2159 -292L2194 -290L2235 -303L2248 -298L2267 -345L2304 -355L2317 -368L2336 -361L2350 -377L2352 -382L2336 -381L2315 -389L2289 -385L2277 -390L2276 -399L2243 -413Z",[2130,-402],54132],["Tshuapa","M2237 -171L2213 -176L2188 -170L2186 -133L2211 -93L2197 -95L2180 -86L2166 -89L2163 -73L2101 -96L2101 -119L2072 -117L2054 -122L2044 -105L2045 -68L2036 -57L2032 -40L2043 -27L2062 -17L2052 -6L2057 4L2033 17L2038 34L2030 35L2026 21L2014 24L2015 28L1998 20L1990 26L2013 43L2020 67L2037 79L2013 96L2006 109L1984 116L1971 115L1968 97L1957 100L1946 157L1951 179L1960 180L1974 165L1991 193L2019 195L2029 215L2040 222L2080 203L2090 215L2091 230L2100 236L2101 253L2121 254L2127 246L2170 267L2214 228L2220 245L2229 245L2218 190L2251 196L2263 180L2268 181L2294 196L2307 193L2341 209L2353 199L2367 203L2385 194L2384 183L2399 187L2404 175L2421 174L2421 169L2441 172L2432 132L2415 133L2412 125L2385 116L2355 97L2348 74L2359 72L2369 55L2353 44L2325 52L2325 41L2295 41L2311 24L2341 21L2297 -41L2293 -56L2298 -60L2265 -135L2248 -149L2226 -152L2229 -167L2237 -171Z",[2169,45],138089],["\u00c9quateur","M1990 -200L1949 -200L1914 -213L1896 -200L1856 -188L1845 -194L1808 -191L1807 -153L1784 -98L1787 -61L1797 -48L1796 -38L1782 -23L1768 17L1769 58L1734 99L1699 114L1681 132L1653 186L1662 200L1690 200L1682 179L1708 181L1753 152L1793 138L1815 113L1836 116L1851 127L1881 123L1888 113L1880 93L1899 74L1908 100L1946 157L1958 99L1968 97L1971 115L1984 116L2006 109L2013 96L2036 80L2020 67L2013 43L1990 26L1998 20L2015 28L2014 24L2026 21L2030 35L2038 34L2033 17L2057 4L2052 -6L2062 -17L2043 -27L2032 -40L2036 -57L2045 -68L2045 -106L2055 -123L2072 -117L2078 -127L2069 -170L2040 -167L2033 -173L2010 -175L1971 -163L1921 -135L1923 -164L1947 -180L1973 -185L1990 -200Z",[1914,-6],104555],["Haut-Katanga","M2549 1171L2551 1179L2565 1173L2571 1182L2589 1181L2598 1195L2631 1196L2643 1191L2671 1201L2694 1194L2705 1171L2702 1161L2721 1156L2723 1179L2746 1193L2747 1205L2762 1227L2793 1224L2796 1236L2808 1235L2812 1244L2817 1238L2832 1242L2845 1252L2853 1264L2846 1273L2857 1290L2865 1281L2878 1294L2901 1342L2912 1337L2918 1345L2959 1320L2968 1325L2960 1336L2964 1343L2981 1344L2981 1215L2968 1223L2958 1218L2948 1225L2946 1233L2953 1241L2948 1246L2927 1236L2904 1238L2875 1198L2845 1184L2838 1157L2855 1085L2870 1067L2858 1023L2870 980L2851 936L2848 946L2856 952L2855 958L2854 953L2834 949L2834 909L2889 848L2963 840L2954 824L2965 799L2959 786L2949 784L2944 774L2936 771L2917 774L2911 783L2894 778L2878 789L2868 782L2861 761L2853 758L2841 770L2854 786L2844 812L2832 819L2807 830L2794 817L2774 816L2761 805L2723 820L2702 863L2686 875L2671 869L2668 899L2646 921L2648 944L2634 959L2632 970L2634 978L2644 984L2682 994L2707 992L2711 1004L2697 1024L2715 1041L2698 1049L2661 1047L2657 1083L2644 1088L2636 1116L2631 1118L2625 1108L2625 1087L2586 1101L2586 1116L2578 1125L2577 1139L2549 1171Z",[2762,1052],124690],["Haut-Lomami","M2779 813L2786 778L2769 774L2765 753L2732 749L2719 760L2698 758L2661 745L2637 728L2646 707L2619 695L2615 674L2595 661L2594 653L2615 642L2614 626L2597 631L2594 621L2582 616L2569 628L2552 630L2527 643L2547 661L2538 680L2530 682L2516 667L2495 667L2491 679L2452 706L2423 702L2415 690L2415 705L2396 721L2401 736L2393 757L2397 789L2382 797L2372 792L2369 800L2372 828L2363 862L2369 875L2386 878L2423 898L2435 918L2416 928L2415 949L2400 978L2404 991L2415 1001L2423 993L2442 999L2490 997L2498 1003L2553 974L2552 946L2570 949L2598 966L2633 960L2648 944L2646 921L2668 899L2671 869L2686 875L2702 863L2711 855L2707 847L2729 816L2761 805L2774 816L2779 813Z",[2562,809],110418],["Kongo-Central","M1513 444L1484 482L1465 492L1440 486L1442 465L1435 455L1448 444L1439 436L1440 428L1405 441L1395 451L1382 443L1373 444L1370 474L1362 474L1359 481L1351 475L1343 492L1312 458L1310 469L1285 475L1272 495L1263 495L1261 502L1246 509L1254 515L1252 574L1220 577L1241 603L1239 598L1239 597L1261 590L1266 596L1262 600L1270 600L1277 589L1285 585L1291 584L1335 591L1400 583L1460 590L1610 587L1620 572L1626 499L1593 497L1587 486L1583 503L1573 503L1565 497L1570 472L1565 459L1545 453L1533 465L1513 444Z",[1439,515],53642],["Kwango","M1610 587L1658 588L1660 606L1673 617L1668 638L1676 671L1697 705L1692 711L1694 723L1711 735L1711 742L1718 743L1715 748L1730 762L1733 778L1745 787L1757 813L1810 810L1811 803L1821 798L1853 800L1853 792L1877 791L1880 800L1938 800L1934 790L1941 770L1937 759L1947 757L1954 746L1949 732L1955 700L1998 699L1971 658L1970 635L1942 628L1938 640L1931 637L1928 626L1938 613L1920 610L1918 622L1911 620L1893 632L1892 622L1882 619L1886 612L1874 614L1870 599L1853 599L1857 585L1848 586L1839 578L1827 587L1821 578L1815 590L1808 587L1812 578L1790 564L1783 564L1780 572L1754 571L1746 539L1754 512L1749 489L1769 453L1764 448L1779 429L1722 443L1710 454L1686 434L1668 443L1666 460L1639 448L1624 483L1621 568L1610 587Z",[1777,621],89795],["Sankuru","M2447 175L2421 169L2421 174L2404 175L2399 187L2384 183L2385 194L2367 203L2353 199L2341 209L2307 193L2294 196L2268 181L2263 180L2251 196L2218 190L2229 245L2220 245L2214 228L2170 267L2207 275L2219 297L2197 355L2200 365L2213 370L2220 388L2202 396L2216 404L2227 399L2242 418L2267 427L2285 449L2314 454L2318 474L2299 482L2296 498L2323 530L2343 525L2371 536L2376 563L2371 577L2384 575L2391 586L2418 578L2406 568L2404 548L2435 549L2456 540L2460 511L2497 481L2486 466L2500 446L2500 412L2473 378L2480 367L2477 348L2501 315L2499 303L2512 277L2509 263L2500 255L2506 242L2467 238L2453 214L2447 175Z",[2346,378],105956],["Sud-Ubangi","M2072 -318L2042 -291L2021 -291L2029 -322L2027 -347L2017 -359L2021 -376L1985 -408L1950 -406L1941 -390L1929 -401L1951 -445L1950 -460L1947 -467L1937 -462L1901 -476L1883 -458L1878 -442L1854 -432L1866 -399L1858 -378L1864 -320L1811 -228L1808 -191L1845 -194L1856 -188L1896 -200L1914 -213L1949 -200L1990 -200L2009 -234L2036 -243L2075 -241L2087 -251L2090 -261L2071 -295L2072 -318Z",[1946,-332],53334],["Tanganyika","M2963 840L3057 830L3059 815L3036 790L3030 790L3012 724L2999 712L2977 704L2950 671L2949 651L2943 651L2933 620L2920 608L2919 591L2933 582L2934 563L2939 562L2916 525L2912 501L2628 500L2608 539L2615 551L2608 568L2617 580L2616 640L2594 653L2598 666L2615 674L2619 695L2646 707L2637 728L2661 745L2698 758L2719 760L2732 749L2765 753L2769 774L2786 778L2779 813L2803 822L2807 830L2847 807L2854 782L2841 770L2848 760L2861 761L2868 782L2878 789L2894 778L2911 783L2917 774L2940 771L2965 798L2954 820L2963 840Z",[2776,670],119574],["Kasai","M2121 254L2086 257L2074 277L2065 339L2068 413L2060 422L2036 430L2032 438L2014 428L2003 429L2012 450L2005 479L2021 519L2013 542L2018 570L2001 596L1969 616L1970 654L1997 700L2030 700L2032 692L2063 692L2055 728L2179 728L2141 683L2159 678L2169 664L2161 654L2156 656L2154 648L2161 645L2162 636L2160 595L2175 576L2188 587L2198 564L2185 542L2178 548L2166 540L2164 524L2169 506L2181 508L2185 502L2206 515L2216 486L2254 446L2253 420L2242 418L2227 399L2216 404L2202 396L2220 388L2213 370L2197 359L2219 302L2207 275L2168 267L2127 246L2121 254Z",[2112,488],96421],["Kasai-Oriental","M2374 566L2351 569L2341 579L2342 571L2327 578L2307 574L2294 584L2299 589L2293 606L2309 619L2303 628L2315 637L2318 659L2345 654L2344 666L2363 678L2374 676L2379 668L2375 664L2380 640L2407 638L2410 634L2400 629L2401 622L2418 611L2400 603L2395 582L2391 586L2383 575L2371 577L2374 566Z",[2355,621],10182],["Maniema","M2447 175L2453 214L2467 238L2506 242L2500 255L2509 263L2512 277L2499 303L2501 315L2477 348L2480 367L2473 378L2493 404L2499 405L2500 446L2486 466L2505 500L2880 500L2861 468L2855 446L2822 415L2812 423L2802 419L2803 413L2786 411L2780 400L2745 400L2719 389L2709 373L2713 356L2712 308L2692 281L2694 271L2686 261L2681 234L2686 232L2687 216L2694 218L2698 213L2724 227L2745 213L2747 203L2738 200L2776 200L2773 181L2721 121L2734 118L2727 107L2730 97L2751 88L2765 95L2770 92L2781 66L2775 56L2722 44L2710 26L2693 21L2660 44L2609 -1L2609 17L2641 46L2627 61L2624 95L2614 101L2614 128L2602 139L2606 148L2596 151L2581 141L2579 183L2540 198L2516 198L2521 190L2511 180L2515 175L2447 175Z",[2595,250],129752],["North Kivu","M2835 -74L2773 -57L2804 -45L2806 -31L2818 -16L2812 -9L2813 20L2775 56L2781 66L2769 93L2751 88L2730 97L2727 107L2734 118L2721 121L2773 181L2777 202L2809 200L2810 207L2816 197L2837 199L2835 194L2845 187L2864 189L2870 183L2867 175L2897 174L2905 158L2924 170L2936 151L2959 139L2958 91L2964 90L2969 45L2956 62L2944 60L2937 70L2932 49L2949 18L2973 8L2974 -12L2982 -17L2987 -39L2998 -52L2999 -84L2991 -81L2985 -96L2973 -88L2959 -88L2956 -82L2940 -86L2936 -76L2948 -67L2941 -62L2934 -65L2931 -58L2917 -69L2901 -61L2856 -59L2835 -74Z",[2856,55],58312],["South Kivu","M2912 501L2911 464L2916 450L2922 451L2924 405L2915 434L2906 428L2911 420L2913 343L2921 335L2926 309L2901 282L2904 274L2890 266L2886 253L2888 239L2910 227L2916 216L2913 188L2924 170L2905 158L2897 174L2867 175L2870 183L2864 189L2845 187L2835 194L2837 199L2816 197L2810 207L2809 200L2738 200L2747 203L2745 213L2724 227L2698 213L2694 218L2687 216L2682 245L2694 271L2692 281L2712 308L2713 356L2709 373L2719 389L2745 400L2780 400L2786 411L2803 413L2802 419L2812 423L2822 415L2855 446L2878 499L2912 501Z",[2817,330],60591],["Central Kasai","M2252 420L2254 446L2216 486L2206 515L2186 502L2181 508L2169 506L2162 532L2177 547L2185 542L2198 564L2188 587L2175 576L2160 595L2162 636L2161 645L2154 648L2156 656L2161 654L2169 664L2159 678L2141 683L2179 726L2186 743L2184 768L2204 769L2219 788L2261 774L2271 791L2307 790L2323 767L2322 716L2329 692L2316 691L2302 679L2315 639L2305 634L2309 619L2293 606L2298 603L2296 579L2307 574L2327 578L2342 571L2341 579L2351 569L2376 563L2371 536L2343 525L2323 530L2296 498L2299 482L2318 474L2314 454L2285 449L2267 427L2252 420Z",[2226,607],57764],["Lomami","M2614 626L2617 580L2608 568L2615 551L2608 539L2628 500L2505 500L2497 481L2485 487L2460 511L2456 540L2435 549L2404 548L2406 568L2418 578L2395 582L2396 587L2400 603L2418 611L2401 622L2400 629L2410 634L2407 638L2380 640L2374 676L2359 678L2344 666L2343 653L2318 659L2315 646L2302 679L2316 691L2322 693L2324 692L2326 692L2327 692L2329 692L2329 692L2322 716L2326 745L2318 792L2328 799L2359 794L2369 800L2372 792L2382 797L2387 790L2396 790L2393 757L2401 736L2396 721L2415 705L2415 690L2423 702L2452 706L2491 679L2495 667L2519 669L2533 681L2545 674L2548 663L2529 647L2531 639L2569 628L2582 616L2594 621L2597 631L2614 626Z",[2464,641],53761],["Lualaba","M2633 960L2598 966L2570 949L2552 946L2553 974L2498 1003L2490 997L2442 999L2423 993L2415 1001L2400 978L2415 949L2416 928L2435 918L2423 898L2368 874L2363 862L2372 828L2369 800L2359 794L2348 799L2322 796L2319 777L2307 790L2271 791L2261 774L2219 788L2204 769L2181 766L2175 794L2188 818L2195 850L2179 942L2187 965L2207 987L2219 992L2222 1016L2233 1038L2227 1051L2233 1076L2217 1087L2225 1126L2245 1117L2251 1104L2271 1111L2286 1106L2320 1111L2343 1095L2386 1104L2406 1089L2413 1092L2415 1104L2439 1110L2440 1126L2428 1139L2444 1147L2458 1145L2469 1133L2487 1127L2535 1120L2528 1136L2533 1149L2529 1152L2534 1163L2549 1171L2577 1139L2578 1125L2586 1116L2586 1101L2625 1087L2625 1108L2631 1118L2636 1116L2644 1088L2657 1083L2661 1047L2698 1049L2715 1041L2697 1024L2711 1004L2707 992L2682 994L2636 980L2633 960Z",[2300,968],124392],["Kinshasa","M1626 499L1626 475L1639 448L1648 450L1653 436L1645 419L1624 407L1601 401L1595 393L1563 401L1552 408L1543 427L1520 432L1513 444L1533 465L1545 453L1565 459L1570 472L1565 497L1573 503L1583 503L1587 486L1593 497L1626 499Z",[1578,448],10755],["Kwilu","M1968 635L1969 616L2001 596L2018 570L2013 542L2021 519L2005 474L2012 450L1998 421L1892 368L1840 356L1824 342L1815 346L1804 338L1783 343L1772 332L1738 322L1736 339L1727 349L1733 368L1720 389L1711 400L1691 397L1681 408L1650 419L1653 436L1648 450L1666 460L1668 443L1686 434L1710 454L1722 443L1779 429L1764 448L1769 453L1749 489L1754 512L1746 539L1754 571L1780 572L1783 564L1790 564L1812 578L1808 587L1815 590L1821 578L1827 587L1839 578L1848 586L1857 585L1853 599L1870 599L1874 614L1886 612L1882 619L1892 622L1893 632L1911 620L1918 622L1920 610L1938 613L1928 626L1932 638L1938 640L1942 628L1959 637L1968 635Z",[1881,481],79885],["Mai-Ndombe","M1946 157L1908 100L1899 74L1880 93L1888 113L1881 123L1851 127L1836 116L1815 113L1793 138L1753 152L1708 181L1682 179L1690 200L1662 200L1653 186L1619 218L1621 331L1589 395L1624 407L1647 425L1656 414L1681 408L1691 397L1712 400L1733 368L1727 349L1736 339L1738 322L1742 322L1772 332L1783 343L1804 338L1815 346L1824 342L1850 361L1892 368L1956 404L1992 416L2024 438L2060 422L2068 413L2065 339L2074 277L2086 257L2101 253L2100 236L2091 230L2090 215L2080 203L2038 221L2019 195L1991 193L1974 165L1960 180L1951 179L1946 157Z",[1859,256],126708]]},"lom":{"b":[23015,-7997,26278,-4814],"t":[["Kabinda","M24553 5345L24518 5382L24500 5393L24479 5391L24455 5378L24436 5342L24424 5351L24416 5378L24391 5379L24339 5404L24305 5410L24164 5372L24149 5381L24126 5372L24118 5411L24108 5422L24091 5418L24089 5410L24078 5416L24066 5385L24051 5407L24045 5424L24045 5467L24066 5592L24125 5613L24150 5647L24170 5660L24172 5718L24184 5746L24195 5750L24190 5761L24200 5776L24188 5799L24137 5789L24088 5799L24067 5798L24050 5814L24024 5812L24013 5817L24008 5831L23958 5816L23961 5845L23956 5853L23970 5886L23976 5939L24005 5943L24015 5952L23997 6021L23990 6026L23996 6030L24009 6025L24030 6040L24056 6036L24071 6057L24106 6049L24119 6065L24152 6062L24175 6103L24140 6129L24139 6146L24108 6193L24081 6189L24066 6195L24058 6209L24037 6206L24008 6217L24004 6296L24077 6337L24091 6355L24107 6344L24113 6365L24131 6374L24119 6426L24176 6490L24192 6493L24221 6478L24256 6475L24269 6450L24339 6462L24345 6505L24418 6604L24448 6610L24476 6596L24508 6591L24630 6582L24636 6588L24634 6611L24655 6646L24651 6676L24656 6696L24705 6688L24725 6670L24734 6681L24747 6683L24758 6699L24804 6693L24832 6708L24855 6709L24922 6694L24927 6710L24944 6699L25010 6698L25022 6686L25029 6664L25044 6656L25067 6673L25097 6676L25137 6692L25181 6673L25223 6709L25266 6730L25284 6756L25301 6767L25299 6805L25338 6805L25377 6787L25448 6724L25438 6708L25445 6701L25441 6689L25462 6660L25466 6612L25445 6579L25429 6576L25411 6562L25408 6545L25396 6547L25384 6533L25374 6541L25359 6534L25329 6507L25309 6474L25282 6461L25272 6442L25306 6416L25296 6328L25383 6299L25376 6300L25353 6274L25361 6255L25379 6234L25374 6212L25353 6197L25362 6191L25360 6052L25281 6077L25271 6091L25256 6095L25256 6102L25219 6116L25155 6119L25093 6085L25066 6079L25049 6066L25037 6034L25017 6036L24978 6063L24943 6061L24919 6036L24928 6025L24928 6014L24910 5991L24836 5981L24809 5954L24766 5937L24756 5918L24755 5865L24748 5842L24762 5788L24746 5741L24731 5737L24713 5706L24686 5700L24618 5602L24622 5593L24680 5551L24675 5539L24631 5506L24627 5496L24642 5453L24639 5443L24649 5404L24553 5345Z",[24612,6076],14321],["Kamiji","M23236 6913L23283 6913L23289 6879L23308 6862L23300 6862L23291 6842L23310 6822L23315 6800L23338 6802L23312 6765L23339 6759L23358 6732L23403 6716L23419 6688L23412 6672L23435 6659L23441 6647L23434 6642L23417 6585L23447 6549L23440 6545L23443 6533L23432 6536L23426 6526L23386 6539L23364 6525L23340 6538L23322 6536L23256 6588L23218 6599L23202 6596L23180 6607L23173 6602L23180 6564L23168 6551L23172 6525L23165 6517L23168 6504L23148 6488L23155 6476L23152 6460L23140 6458L23126 6511L23101 6538L23104 6556L23090 6581L23092 6613L23073 6635L23078 6643L23074 6662L23058 6710L23033 6742L23021 6770L23050 6794L23069 6833L23085 6849L23149 6861L23183 6906L23228 6918L23236 6913Z",[23240,6690],1281],["Lubao","M26184 5762L26124 5725L26127 5692L26104 5660L26118 5634L26124 5600L26151 5599L26176 5559L26161 5554L26152 5541L26151 5519L26137 5505L26133 5440L26118 5401L26109 5349L26134 5312L26146 5260L26176 5239L26191 5214L26198 5188L26191 5129L26198 5092L26253 5036L26270 5000L25659 4999L25061 4987L25042 4968L25029 4927L25015 4917L25011 4874L24987 4850L24984 4835L24954 4843L24920 4866L24841 4861L24822 4885L24840 4915L24848 4948L24844 4955L24814 4939L24764 4928L24713 5000L24675 5000L24614 5030L24580 5040L24575 5045L24585 5078L24575 5095L24579 5120L24564 5151L24561 5172L24540 5163L24516 5168L24554 5301L24557 5329L24553 5345L24649 5404L24639 5443L24642 5453L24627 5496L24631 5506L24675 5539L24680 5551L24622 5593L24618 5602L24686 5700L24713 5706L24731 5737L24746 5741L24762 5788L24748 5842L24755 5865L24756 5918L24766 5937L24809 5954L24836 5981L24910 5991L24928 6014L24928 6025L24919 6036L24943 6061L24978 6063L25017 6036L25037 6034L25049 6066L25066 6079L25093 6085L25155 6119L25219 6116L25256 6102L25256 6095L25271 6091L25281 6077L25360 6052L25362 6191L25353 6197L25374 6212L25379 6234L25361 6255L25353 6274L25376 6300L25388 6301L25415 6319L25440 6318L25487 6294L25504 6312L25537 6306L25561 6286L25598 6280L25606 6273L25636 6275L25681 6261L25691 6238L25797 6195L25814 6164L25803 6151L25829 6144L25883 6168L25939 6206L25952 6219L25949 6248L25971 6276L25977 6273L25986 6220L26016 6204L26028 6263L26055 6266L26072 6296L26113 6286L26116 6295L26143 6243L26190 6213L26218 6154L26191 6111L26188 6085L26205 6070L26234 6068L26255 6036L26213 6036L26183 6015L26186 5994L26215 5980L26197 5941L26178 5933L26173 5900L26177 5871L26208 5838L26203 5815L26189 5797L26184 5762Z",[25405,5577],22122],["Luilu","M23272 6949L23274 6958L23265 6970L23270 6975L23251 6990L23247 7008L23260 7026L23262 7040L23233 7060L23228 7094L23231 7108L23223 7117L23214 7161L23214 7167L23235 7172L23231 7196L23237 7229L23231 7251L23239 7250L23226 7337L23248 7344L23248 7357L23256 7364L23232 7414L23237 7428L23245 7425L23255 7450L23230 7500L23208 7511L23210 7539L23228 7570L23218 7592L23225 7601L23220 7623L23226 7630L23229 7657L23211 7692L23220 7696L23218 7703L23186 7754L23186 7781L23176 7794L23179 7812L23188 7812L23181 7837L23189 7842L23185 7852L23175 7858L23177 7871L23171 7875L23181 7924L23200 7937L23199 7947L23210 7957L23228 7951L23247 7968L23268 7976L23310 7944L23390 7955L23442 7944L23460 7959L23479 7962L23497 7980L23518 7973L23541 7948L23584 7937L23626 7967L23688 7968L23691 7945L23718 7908L23717 7880L23756 7824L23801 7866L23815 7936L23812 7958L23821 7954L23819 7895L23824 7887L23902 7863L23955 7833L23951 7826L23961 7813L23960 7800L23920 7718L23933 7685L23922 7681L23931 7668L23923 7637L23936 7595L23930 7572L23921 7566L23934 7553L23927 7530L23947 7513L23949 7498L23964 7472L23979 7385L24004 7378L24010 7370L23988 7349L23970 7346L23962 7327L23974 7311L23973 7290L23980 7265L23986 7262L23965 7237L23961 7210L23973 7198L23982 7201L23984 7185L24014 7163L24032 7122L24050 7110L24067 7068L24081 7070L24097 7061L24113 7065L24113 7072L24122 7067L24127 7048L24141 7051L24148 7017L24131 7003L24152 6985L24142 6973L24140 6959L24127 6961L24122 6947L24149 6943L24157 6932L24147 6920L24147 6903L24105 6926L24072 6930L24038 6887L24019 6883L23926 6900L23909 6884L23905 6863L23862 6847L23873 6805L23862 6799L23835 6800L23823 6789L23815 6790L23806 6777L23806 6757L23779 6759L23742 6750L23734 6744L23737 6728L23705 6748L23702 6730L23695 6727L23669 6743L23628 6749L23616 6771L23599 6770L23507 6717L23481 6685L23475 6666L23446 6645L23435 6659L23412 6672L23419 6688L23403 6716L23358 6732L23339 6759L23312 6765L23338 6802L23315 6800L23310 6822L23291 6842L23300 6862L23308 6862L23289 6879L23283 6913L23269 6936L23280 6936L23272 6949Z",[23600,7314],10675],["Mwene-Ditu","M23433 6931L23410 6982L23408 7030L23455 7034L23479 7043L23494 7041L23509 7026L23553 7003L23546 6959L23529 6941L23475 6942L23433 6931Z",[23480,6993],149],["Ngandajika","M24107 6344L24076 6363L24066 6380L24038 6390L24022 6387L24017 6395L23975 6396L23940 6412L23907 6403L23905 6387L23882 6385L23877 6391L23853 6393L23849 6376L23839 6368L23808 6390L23813 6404L23799 6394L23794 6397L23791 6417L23805 6440L23787 6479L23776 6479L23779 6498L23766 6508L23786 6522L23778 6525L23772 6539L23767 6581L23748 6581L23749 6621L23740 6631L23747 6640L23763 6643L23757 6651L23779 6656L23786 6667L23755 6675L23728 6719L23737 6728L23734 6744L23779 6759L23806 6757L23806 6777L23815 6790L23823 6789L23835 6800L23862 6799L23873 6805L23862 6847L23905 6863L23909 6884L23926 6900L24019 6883L24038 6887L24072 6930L24105 6926L24142 6903L24177 6906L24201 6926L24228 6974L24228 6998L24218 7010L24226 7017L24266 7017L24274 7025L24307 7032L24322 7050L24345 7059L24380 7058L24397 7046L24483 7054L24505 7044L24516 6996L24524 6988L24554 7013L24619 6983L24644 6980L24644 6961L24656 6951L24669 6955L24698 6948L24706 6933L24722 6926L24726 6915L24737 6909L24734 6903L24749 6890L24781 6890L24790 6869L24817 6842L24847 6827L24841 6795L24876 6758L24932 6746L24929 6702L24922 6694L24879 6700L24863 6709L24832 6708L24804 6693L24758 6699L24747 6683L24734 6681L24725 6670L24705 6688L24656 6696L24651 6676L24655 6646L24634 6611L24636 6588L24630 6582L24508 6591L24476 6596L24448 6610L24418 6604L24345 6505L24339 6462L24269 6450L24256 6475L24221 6478L24185 6494L24119 6426L24131 6374L24113 6365L24107 6344Z",[24279,6701],5694]]}}</script>
+<script>
+{
+const G=JSON.parse(document.getElementById('geo').textContent);
+const FR={"Upper Uele":"Haut-Uele","Lower Uele":"Bas-Uele","North Kivu":"Nord-Kivu","South Kivu":"Sud-Kivu","Central Kasai":"Kasaï-Central","Kasai":"Kasaï","Kasai-Oriental":"Kasaï-Oriental"};
+const NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('map'),info=document.getElementById('info');
+const fmt=n=>n.toLocaleString('fr-CA');
+let view='drc',vb,home,sel=null,moved=false;
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+function setVB(){svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);}
+function showInfo(it){
+  const ng=it.name==='Ngandajika';
+  info.innerHTML=`<strong></strong><span class="note"></span><dl><dt>Superficie</dt><dd></dd><dt>Niveau</dt><dd></dd></dl><p class="note" style="margin-top:14px"></p>`;
+  info.querySelector('strong').textContent=it.name;
+  info.querySelector('span').textContent=it.kind==='p'?'Province de la RDC':'Territoire, province de Lomami';
+  const dd=info.querySelectorAll('dd');dd[0].textContent='≈ '+fmt(it.km)+' km²';dd[1].textContent=it.kind==='p'?'Province':'Territoire';
+  info.querySelector('p').textContent=ng?'Zone pilote de Congo EcoSense. Le point rouge marque le centre de recherche de l\'INERA (6°48′ S, 23°57′ E).':it.name==='Lomami'?'Province de la zone pilote. Touchez-la pour voir ses territoires.':'Superficie calculée à partir des limites geoBoundaries.';
+}
+function draw(){
+  svg.textContent='';
+  const lom=view==='lom',D=lom?G.lom:G.drc,b=D.b;
+  home={x:b[0],y:-b[3],w:b[2]-b[0],h:b[3]-b[1]};vb={...home};setVB();
+  const items=(lom?D.t:D.p).map(r=>({name:FR[r[0]]||r[0],d:r[1],c:r[2],km:r[3],kind:lom?'t':'p'}));
+  const g=el('g',{});svg.append(g);
+  items.forEach(it=>{
+    const p=el('path',{d:it.d,tabindex:0,role:'button'});
+    p.setAttribute('aria-label',it.name);
+    if((lom&&it.name==='Ngandajika')||(!lom&&it.name==='Lomami'))p.classList.add('hl');
+    const act=()=>{if(moved)return;if(!lom&&it.name==='Lomami'){setView('lom');return}
+      g.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));p.classList.add('sel');g.append(p);showInfo(it);};
+    p.addEventListener('click',act);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});
+    g.append(p);
+  });
+  const s=home.w/svg.clientWidth||home.w/600;
+  items.forEach(it=>{if(lom||it.name==='Lomami'||it.name==='Kinshasa'){const t=el('text',{x:it.c[0],y:it.c[1],'text-anchor':'middle','font-size':13*s,'stroke-width':3*s});t.textContent=it.name;svg.append(t)}});
+  const pt=lom?[23962,6809]:[2396,681];
+  svg.append(el('circle',{cx:pt[0],cy:pt[1],r:(lom?7:5)*s}));
+  const it=items.find(i=>i.name===(lom?'Ngandajika':'Lomami'));showInfo(it);
+}
+function setView(v){view=v;document.getElementById('vDrc').classList.toggle('on',v==='drc');document.getElementById('vLom').classList.toggle('on',v==='lom');draw();}
+function zoom(f){const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;vb.w*=f;vb.h*=f;vb.x=cx-vb.w/2;vb.y=cy-vb.h/2;setVB();}
+document.getElementById('vDrc').onclick=()=>setView('drc');
+document.getElementById('vLom').onclick=()=>setView('lom');
+document.getElementById('zIn').onclick=()=>zoom(.7);
+document.getElementById('zOut').onclick=()=>zoom(1/.7);
+document.getElementById('zReset').onclick=()=>{vb={...home};setVB();};
+let drag=null;
+svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};moved=false;});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5){moved=true;svg.setPointerCapture?.(e.pointerId)}if(!moved)return;const k=vb.w/svg.clientWidth;vb.x=drag.vx-dx*k;vb.y=drag.vy-dy*k;setVB();});
+const end=()=>{drag=null;setTimeout(()=>moved=false,0)};
+svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?.85:1/.85)},{passive:false});
+draw();
+
+/* Données */
+const st=document.getElementById('dStatus'),ch=document.getElementById('chart'),meta=document.getElementById('dMeta');
+let data=null;
+function chart(){
+  ch.textContent='';if(!data)return;
+  const W=ch.clientWidth||600,H=260,pl=48,pb=26,pt=12,n=data.ans.length,max=Math.max(...data.ha,1);
+  const s=el('svg',{viewBox:`0 0 ${W} ${H}`});
+  const bw=(W-pl)/n;
+  [0,.5,1].forEach(f=>{const y=pt+(H-pt-pb)*(1-f);s.append(el('line',{x1:pl,x2:W,y1:y,y2:y,stroke:'currentColor','stroke-opacity':.15}));const t=el('text',{x:pl-6,y:y+4,'text-anchor':'end'});t.textContent=fmt(Math.round(max*f));s.append(t)});
+  data.ans.forEach((a,i)=>{const h=(H-pt-pb)*data.ha[i]/max;const r=el('rect',{class:'bar',x:pl+i*bw+bw*.12,y:H-pb-h,width:bw*.76,height:Math.max(h,0)});const tt=el('title',{});tt.textContent=a+' : '+fmt(Math.round(data.ha[i]))+' ha';r.append(tt);s.append(r);
+    if(n<=12||i%Math.ceil(n/8)===0||i===n-1){const t=el('text',{x:pl+i*bw+bw/2,y:H-6,'text-anchor':'middle'});t.textContent=a;s.append(t)}});
+  ch.append(s);
+}
+const ro=new ResizeObserver(chart);ro.observe(ch);
+function render(){
+  if(!data){st.textContent='En attente des premières données';meta.textContent='Le graphique apparaîtra dès que les données de Global Forest Watch auront été importées.';chart();return}
+  const tot=data.ha.reduce((a,b)=>a+b,0);
+  st.textContent='Données à jour';
+  meta.textContent=`Total ${data.ans[0]}–${data.ans[data.ans.length-1]} : ${fmt(Math.round(tot))} ha perdus. Source : ${data.src||'Global Forest Watch'}. Mis à jour le ${data.maj||''}.`;
+  chart();
+}
+function parse(txt){
+  const rows=txt.trim().split(/\r?\n/).map(l=>l.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(c=>c.replace(/^"|"$/g,'').trim()));
+  const h=rows[0].map(x=>x.toLowerCase());
+  const yi=h.findIndex(x=>/year|ann/.test(x));
+  let li=h.findIndex(x=>/loss/.test(x)&&/ha|area/.test(x)&&!/year/.test(x));if(li<0)li=h.findIndex(x=>/perte|loss|__ha/.test(x)&&!/year/.test(x));
+  const ti=h.findIndex(x=>/threshold|seuil/.test(x));
+  if(yi<0||li<0)throw new Error('Colonnes année et perte (ha) introuvables');
+  const m={};
+  rows.slice(1).forEach(r=>{if(ti>=0&&r[ti]&&+r[ti]!==30)return;const y=+r[yi],v=+r[li];if(y>1990&&isFinite(v))m[y]=(m[y]||0)+v});
+  const ans=Object.keys(m).map(Number).sort((a,b)=>a-b);
+  if(!ans.length)throw new Error('Aucune ligne utilisable');
+  return {ans,ha:ans.map(a=>m[a])};
+}
+(async()=>{
+  const timer=setTimeout(()=>{if(!data)render()},10000);
+  const db=await window.claude?.use?.('db');
+  if(!db){try{const r=await fetch('donnees.json',{cache:'no-store'});const d=r.ok?await r.json():null;data=d&&Array.isArray(d.ans)&&d.ans.length?d:null}catch(e){}clearTimeout(timer);render();return}
+  const ref=db.doc('donnees/couvert');
+  ref.onSnapshot(s=>{clearTimeout(timer);data=s.exists?s.data():null;render()},()=>{clearTimeout(timer);render()});
+  const user=await window.claude?.use?.('user');
+  if(user&&await user.canEdit()){
+    document.getElementById('imp').hidden=false;
+    const msg=document.getElementById('impMsg');
+    document.getElementById('csv').addEventListener('change',async e=>{
+      const f=e.target.files[0];if(!f)return;
+      try{const d=parse(await f.text());const t=new Date();
+        d.src='Global Forest Watch ('+f.name+')';d.maj=t.toLocaleDateString('fr-CA',{day:'numeric',month:'long',year:'numeric'});
+        await ref.set(d);msg.textContent=`Importé : ${d.ans.length} années.`}
+      catch(err){msg.textContent='Import impossible : '+err.message}
+      e.target.value='';
+    });
+  }
+})();
+}
+</script>
+</body>
+</html>
