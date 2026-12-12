@@ -7,6 +7,8 @@
 <meta name="claude:search" content="Site de présentation d'un projet environnemental en République démocratique du Congo qui combine images satellites, capteurs au sol et intelligence artificielle pour suivre les forêts, les sols et les rivières. On y lit la zone pilote, les quatre volets, le plan de la phase 1 et la méthode de mesure du carbone, avec une carte interactive des provinces et territoires et un graphique de perte de couvert arboré mis à jour par import de données. Illustration d'un paysage de savane avec forêt-galerie, rivière, station de mesure et satellite, dans des verts profonds et des ocres.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0c1612);--ink:light-dark(#14201b,#e8efe9);--soft:light-dark(#4d5c55,#a9b8b0);
@@ -67,6 +69,10 @@ nav .scroll a:hover,nav .scroll a:focus-visible{opacity:1;text-decoration:underl
 .eq small{display:block;font-family:"Source Sans 3";font-size:15px;text-align:left;margin-top:18px;color:#c4d6cb;line-height:1.7}
 .eq em{font-style:normal;color:var(--ochre)}
 .res .box{border:2px dashed var(--line);border-radius:14px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.lossmapbox{margin-top:28px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2vw,24px)}
+#lossMap{width:100%;height:clamp(320px,55vw,520px);border-radius:10px;background:#e7f0ea;z-index:0}
+.leaflet-container{font:15px "Source Sans 3",system-ui,sans-serif}
+.leaflet-control-attribution{font-size:11px}
 .src{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .src li{padding-left:18px;position:relative}
 .src li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--lat)}
@@ -232,7 +238,7 @@ footer b{color:#fff;font-family:Archivo}
 <div>
 <h3>Données ouvertes utilisées</h3>
 <ul class="src">
-<li><a href="https://www.globalforestwatch.org/">Global Forest Watch</a> : perte de couvert arboré, alertes et feux</li>
+<li><a href="https://data-api.globalforestwatch.org/dataset/umd_tree_cover_loss/v1.13/metadata">Global Forest Watch Data API</a> : UMD Tree Cover Loss v1.13, perte annuelle au seuil de 30 % de couvert arboré en 2000</li>
 <li>Perte annuelle 2001–2025 pour Ngandajika : UMD Tree Cover Loss v1.13, seuil de couvert arboré de 30 % en 2000. Les pertes détectées ne signifient pas toujours une déforestation permanente. <a href="donnees-ngandajika-gfw.csv" download>Télécharger la série (CSV)</a>.</li>
 <li><a href="https://dataspace.copernicus.eu/">Copernicus Sentinel-2</a> : images satellites à 10 m</li>
 <li><a href="https://www.geoboundaries.org/">geoBoundaries</a> : limites administratives</li>
@@ -244,6 +250,11 @@ footer b{color:#fff;font-family:Archivo}
 <p class="note" id="impMsg"></p>
 </div>
 </div>
+</div>
+<div class="lossmapbox">
+<h3>Localisation des pertes de couvert arboré</h3>
+<p class="note">Couche satellite Global Forest Watch, seuil de couvert arboré de 30 % en 2000. La carte montre les pertes détectées sur l’ensemble de la période couverte par le jeu de données; le graphique ci-dessus donne le détail annuel.</p>
+<div id="lossMap" role="application" aria-label="Carte interactive des pertes de couvert arboré autour de Ngandajika"></div>
 </div>
 </div></section>
 
@@ -326,6 +337,19 @@ svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
 svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?.85:1/.85)},{passive:false});
 draw();
 
+/* Carte des pertes de couvert arboré */
+if(window.L&&document.getElementById('lossMap')){
+  const lossMap=L.map('lossMap').setView([-6.8,23.95],8);
+  const streets=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(lossMap);
+  const loss=L.tileLayer('https://tiles.globalforestwatch.org/umd_tree_cover_loss/v1.13/dynamic/{z}/{x}/{y}.png?tree_cover_density_threshold=30',{
+    maxZoom:12,opacity:.78,attribution:'Pertes de couvert : <a href="https://www.globalforestwatch.org/">Global Forest Watch</a> / UMD, v1.13'
+  }).addTo(lossMap);
+  L.marker([-6.8,23.95]).addTo(lossMap).bindPopup('Centre de recherche de l’INERA (coordonnées indicatives du projet)');
+  L.control.layers({'OpenStreetMap':streets},{'Perte de couvert arboré (30 %)':loss},{collapsed:false}).addTo(lossMap);
+}
+
 /* Données */
 const st=document.getElementById('dStatus'),ch=document.getElementById('chart'),meta=document.getElementById('dMeta');
 let data=null;
@@ -343,8 +367,8 @@ const ro=new ResizeObserver(chart);ro.observe(ch);
 function render(){
   if(!data){st.textContent='En attente des premières données';meta.textContent='Le graphique apparaîtra dès que les données de Global Forest Watch auront été importées.';chart();return}
   const tot=data.ha.reduce((a,b)=>a+b,0);
-  st.textContent='Données à jour';
-  meta.textContent=`Total ${data.ans[0]}–${data.ans[data.ans.length-1]} : ${fmt(Math.round(tot))} ha perdus. Source : ${data.src||'Global Forest Watch'}. Mis à jour le ${data.maj||''}.`;
+  st.textContent=`Données disponibles jusqu'en ${data.ans[data.ans.length-1]}`;
+  meta.textContent=`Total ${data.ans[0]}–${data.ans[data.ans.length-1]} : ${fmt(Math.round(tot))} ha perdus. Source : ${data.src||'Global Forest Watch'}. Extraction : ${data.maj||''}.`;
   chart();
 }
 function parse(txt){
