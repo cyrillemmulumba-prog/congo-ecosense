@@ -101,7 +101,8 @@ footer b{color:#fff;font-family:Archivo}
 .phead{background:var(--forest);color:#fff}
 .phead p{color:#d6e6dc;font-size:18px}
 .crumb{font-size:15px;color:#c4d6cb;margin-bottom:14px;display:block}
-.crumb a{color:#fff}\n.crumb .sep{opacity:.6;margin:0 6px}
+.crumb a{color:#fff}
+.crumb .sep{opacity:.6;margin:0 6px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);margin-top:24px}
 .tile{display:flex;flex-direction:column;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:24px;text-decoration:none;transition:transform .15s,border-color .15s}
 .tile:hover,.tile:focus-visible{transform:translateY(-3px);border-color:var(--lat);outline:none}

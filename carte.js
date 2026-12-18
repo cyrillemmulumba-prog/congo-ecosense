@@ -37,7 +37,7 @@ function draw(){
   const it=items.find(i=>i.name===(lom?'Ngandajika':'Lomami'));showInfo(it);
 }
 function setView(v){view=v;document.getElementById('vDrc').classList.toggle('on',v==='drc');document.getElementById('vLom').classList.toggle('on',v==='lom');draw();}
-function zoom(f){const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;vb.w*=f;vb.h*=f;vb.x=cx-vb.w/2;vb.y=cy-vb.h/2;setVB();}
+function zoom(f){const r=vb.w*f/home.w;if((f<1&&r<0.04)||(f>1&&r>1.6))return;const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;vb.w*=f;vb.h*=f;vb.x=cx-vb.w/2;vb.y=cy-vb.h/2;setVB();}
 document.getElementById('vDrc').onclick=()=>setView('drc');
 document.getElementById('vLom').onclick=()=>setView('lom');
 document.getElementById('zIn').onclick=()=>zoom(.7);
