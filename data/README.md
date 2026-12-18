@@ -7,7 +7,7 @@ Ce dossier documente les sources et le schéma de travail. Il ne contient pas en
 - Dépôt : https://doi.org/10.5281/zenodo.18770063
 - Fichiers annoncés dans le dépôt : `INERA_Stations_Data.xlsx` et `metadata_INERA_stations.xlsx`.
 - Licence annoncée : CC BY 4.0.
-- Le réseau comprend 37 stations. La station de Gandajika (6°45′ S, 23°57′ E) est nommée dans les figures E3, F3 et G3 de l'étude ; sa présence et sa période dans le jeu Zenodo restent à confirmer dans les métadonnées.
+- Le réseau comprend 37 stations. La station de Gandajika (n° 405 ; 6°45′ S, 23°57′ E ; 780 m) est l'une des cinq stations de validation de la transcription (Muheki et al. 2026, section 2.4.1, figure 6). Dans le jeu Zenodo, ses températures journalières couvrent 1960–1990 ; aucune valeur après 1990.
 - Les relevés post-1960 de l'INERA couvrent surtout 1960 aux années 1990, quelques stations jusqu'au début des années 2000 ; les archives antérieures (INEAC, à partir de 1908 pour certaines stations) sont conservées en Belgique ; les dates, variables et lacunes doivent être vérifiées station par station.
 - Étude associée : https://esd.copernicus.org/articles/17/1455/2026/
 
