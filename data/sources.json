@@ -88,7 +88,7 @@
       "url": "https://doi.org/10.5067/MODIS/MCD64A1.061",
       "access": "Microsoft Planetary Computer STAC collection modis-64A1-061 (COG copy)",
       "metadata_verified": "2026-12-19, NASA CMR (title, version, DOI, authors, start date)",
-      "license": "NASA LP DAAC data policy; to be confirmed (lpdaac.usgs.gov returned HTTP 503 on 2026-12-19; CMR UseConstraints empty)",
+      "license": "Politique LP DAAC : aucune restriction de réutilisation, de vente ou de redistribution ; citation demandée (Giglio et al., MCD64A1 v061, DOI 10.5067/MODIS/MCD64A1.061, NASA EOSDIS LP DAAC).",
       "citation": "Giglio, L., Justice, C., Boschetti, L., Roy, D. (2021). MODIS/Terra+Aqua Burned Area Monthly L3 Global 500m SIN Grid V061. NASA LP DAAC. https://doi.org/10.5067/MODIS/MCD64A1.061",
       "status": "burned_area_regime_published_on_diagnostic_page",
       "derived_files": [

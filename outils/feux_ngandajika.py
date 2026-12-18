@@ -172,7 +172,7 @@ def main() -> int:
                    "doi": "10.5067/MODIS/MCD64A1.061",
                    "citation": "Giglio, L., Justice, C., Boschetti, L., Roy, D. (2021). MODIS/Terra+Aqua Burned Area Monthly L3 Global 500m SIN Grid V061. NASA LP DAAC. https://doi.org/10.5067/MODIS/MCD64A1.061",
                    "verification": "Titre, version, DOI, auteurs et début de série (2000-11) vérifiés dans le catalogue NASA CMR le 2026-12-19.",
-                   "conditions_utilisation": "Données NASA distribuées par le LP DAAC ; conditions à confirmer sur https://lpdaac.usgs.gov/data/data-citation-and-policies/ (page inaccessible, HTTP 503, le 2026-12-19).",
+                   "conditions_utilisation": "Politique LP DAAC : aucune restriction de réutilisation, de vente ou de redistribution ; citation demandée (Giglio et al., MCD64A1 v061, DOI 10.5067/MODIS/MCD64A1.061, NASA EOSDIS LP DAAC).",
                    "acces": "Copie COG de Microsoft Planetary Computer, collection modis-64A1-061, tuile h20v09",
                    "codes_burn_date": "1–366 jour de brûlage ; 0 non brûlé ; -1 non cartographié ; -2 eau (métadonnées des fichiers)"},
         "perimetre": "geoBoundaries COD ADM2, Ngandajika (OCHA RDC 2019, CC BY 3.0 IGO)",

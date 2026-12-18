@@ -52,4 +52,4 @@ Ce sont des estimations spatiales, pas des relevés de station : ne pas les fusi
 - `feux-ngandajika.meta.json` : source (DOI 10.5067/MODIS/MCD64A1.061), accès, méthode, régime mensuel moyen, mois manquants, limites.
 - Script : `outils/feux_ngandajika.py` (fenêtres Burn_Date de la tuile h20v09 conservées hors dépôt, avec empreintes SHA-256).
 
-Pixels de 500 m : les petits feux et les feux peu intenses sont souvent manqués, les surfaces sont des minimums. Conditions d'utilisation LP DAAC à confirmer à la source (page indisponible lors du traitement).
+Pixels de 500 m : les petits feux et les feux peu intenses sont souvent manqués, les surfaces sont des minimums. Politique LP DAAC : aucune restriction de réutilisation, de vente ou de redistribution ; citation demandée (Giglio et al., MCD64A1 v061, DOI 10.5067/MODIS/MCD64A1.061, NASA EOSDIS LP DAAC).
