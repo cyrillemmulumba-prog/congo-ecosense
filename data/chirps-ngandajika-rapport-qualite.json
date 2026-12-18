@@ -1,0 +1,194 @@
+{
+  "serie": "chirps-ngandajika-mensuel.csv",
+  "periode": "1981-01 à 2026-11",
+  "mois_presents": 551,
+  "mois_attendus": 551,
+  "mois_manquants": [],
+  "pixels_valides_par_mois": {
+    "valeur_habituelle": 185,
+    "mois_differents": []
+  },
+  "pixels_invalides": "aucun",
+  "climatologie_mensuelle_mm": {
+    "01": {
+      "moyenne": 190.4,
+      "ecart_type": 42.1,
+      "min": 97.0,
+      "max": 275.2
+    },
+    "02": {
+      "moyenne": 181.3,
+      "ecart_type": 40.0,
+      "min": 121.3,
+      "max": 355.3
+    },
+    "03": {
+      "moyenne": 212.4,
+      "ecart_type": 29.9,
+      "min": 161.0,
+      "max": 309.1
+    },
+    "04": {
+      "moyenne": 165.1,
+      "ecart_type": 38.8,
+      "min": 60.1,
+      "max": 250.8
+    },
+    "05": {
+      "moyenne": 47.5,
+      "ecart_type": 31.1,
+      "min": 2.0,
+      "max": 146.6
+    },
+    "06": {
+      "moyenne": 5.3,
+      "ecart_type": 7.2,
+      "min": 0.0,
+      "max": 34.7
+    },
+    "07": {
+      "moyenne": 5.4,
+      "ecart_type": 6.8,
+      "min": 0.0,
+      "max": 34.2
+    },
+    "08": {
+      "moyenne": 35.3,
+      "ecart_type": 15.9,
+      "min": 7.1,
+      "max": 74.4
+    },
+    "09": {
+      "moyenne": 101.0,
+      "ecart_type": 22.0,
+      "min": 45.2,
+      "max": 153.6
+    },
+    "10": {
+      "moyenne": 156.0,
+      "ecart_type": 29.1,
+      "min": 94.9,
+      "max": 231.7
+    },
+    "11": {
+      "moyenne": 230.6,
+      "ecart_type": 31.6,
+      "min": 160.6,
+      "max": 316.3
+    },
+    "12": {
+      "moyenne": 210.1,
+      "ecart_type": 42.6,
+      "min": 98.0,
+      "max": 313.9
+    }
+  },
+  "mois_atypiques_plus_de_3_ecarts_types": [
+    {
+      "mois": "1990-02",
+      "mm": 355.2672,
+      "moyenne_mois_mm": 181.3,
+      "ecart_types": 4.34
+    },
+    {
+      "mois": "1997-03",
+      "mm": 309.1439,
+      "moyenne_mois_mm": 212.4,
+      "ecart_types": 3.23
+    },
+    {
+      "mois": "2003-06",
+      "mm": 34.6981,
+      "moyenne_mois_mm": 5.3,
+      "ecart_types": 4.08
+    },
+    {
+      "mois": "2004-07",
+      "mm": 26.5002,
+      "moyenne_mois_mm": 5.4,
+      "ecart_types": 3.11
+    },
+    {
+      "mois": "2007-06",
+      "mm": 29.2083,
+      "moyenne_mois_mm": 5.3,
+      "ecart_types": 3.32
+    },
+    {
+      "mois": "2007-07",
+      "mm": 34.2066,
+      "moyenne_mois_mm": 5.4,
+      "ecart_types": 4.25
+    },
+    {
+      "mois": "2019-05",
+      "mm": 146.6389,
+      "moyenne_mois_mm": 47.5,
+      "ecart_types": 3.18
+    }
+  ],
+  "note_mois_atypiques": "Signalés, non supprimés : un mois exceptionnellement sec ou humide peut être réel.",
+  "cumuls_annuels_mm_annees_completes": {
+    "1981": 1554.6,
+    "1982": 1821.9,
+    "1983": 1489.4,
+    "1984": 1403.9,
+    "1985": 1550.1,
+    "1986": 1538.9,
+    "1987": 1501.1,
+    "1988": 1522.2,
+    "1989": 1571.0,
+    "1990": 1741.2,
+    "1991": 1547.8,
+    "1992": 1602.1,
+    "1993": 1609.5,
+    "1994": 1547.1,
+    "1995": 1464.3,
+    "1996": 1532.1,
+    "1997": 1877.9,
+    "1998": 1720.9,
+    "1999": 1550.9,
+    "2000": 1453.3,
+    "2001": 1469.1,
+    "2002": 1610.8,
+    "2003": 1434.7,
+    "2004": 1623.0,
+    "2005": 1477.5,
+    "2006": 1509.5,
+    "2007": 1558.9,
+    "2008": 1530.0,
+    "2009": 1606.6,
+    "2010": 1286.5,
+    "2011": 1549.7,
+    "2012": 1703.0,
+    "2013": 1484.0,
+    "2014": 1444.4,
+    "2015": 1429.1,
+    "2016": 1420.2,
+    "2017": 1517.4,
+    "2018": 1752.5,
+    "2019": 1741.6,
+    "2020": 1374.9,
+    "2021": 1522.3,
+    "2022": 1523.4,
+    "2023": 1451.1,
+    "2024": 1269.1,
+    "2025": 1453.9
+  },
+  "cumul_annuel_moyen_mm": 1541.0,
+  "mois_recents": [
+    {
+      "mois": "2026-09",
+      "date_fichier_serveur": "2026-Nov-02 20:44"
+    },
+    {
+      "mois": "2026-10",
+      "date_fichier_serveur": "2026-Nov-13 20:19"
+    },
+    {
+      "mois": "2026-11",
+      "date_fichier_serveur": "2026-Dec-16 17:59"
+    }
+  ],
+  "note_mois_recents": "Le produit final CHIRPS v3 est publié une fois par mois, généralement la troisième semaine du mois suivant ; le produit préliminaire est dans un dossier distinct (prelim/), non utilisé ici."
+}

@@ -1,0 +1,52 @@
+{
+  "fichier": "chirps-ngandajika-mensuel.csv",
+  "titre": "Précipitations mensuelles CHIRPS v3 moyennées sur le territoire de Ngandajika (Lomami, RDC)",
+  "nature": "Estimation spatiale maillée (satellite + stations), pas une mesure de pluviomètre local.",
+  "source": {
+    "produit": "CHIRPS v3.0, mensuel, Afrique, GeoTIFF (produit final)",
+    "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/africa/tifs/",
+    "doi_donnees": "10.15780/G2JQ0P",
+    "article": "Funk et al. (2026), The Climate Hazards Center Infrared Precipitation with Stations, Version 3, Scientific Data 13, 718, doi:10.1038/s41597-026-07096-4",
+    "licence": "CC BY 4.0",
+    "resolution": "0,05°",
+    "derniere_date_disponible": "2026-11"
+  },
+  "unite": "mm par mois (non précisée dans le README CHIRPS v3 ; valeurs cohérentes avec des cumuls mensuels : environ 5 mm en juin–juillet, plus de 200 mm en novembre–décembre)",
+  "perimetre": {
+    "nom": "Ngandajika",
+    "niveau": "ADM2 (territoire)",
+    "source": "geoBoundaries gbOpen COD ADM2",
+    "identifiant": "COD-ADM2-63176286",
+    "build": "Nov 02, 2026",
+    "source_originale": "Referenciel Géographique Commun, OCHA DR Congo",
+    "annee_representee": "2019",
+    "licence": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+    "superficie_km2": 5660
+  },
+  "methode": "Moyenne arithmétique des pixels valides dont le centre est dans le polygone (non pondérée par la surface ; écart de surface entre pixels négligeable à 6–7° S). Pixel invalide : non fini ou négatif.",
+  "colonnes": {
+    "year": "année",
+    "month": "mois",
+    "mean_precip_mm": "moyenne spatiale, mm/mois",
+    "median_precip_mm": "médiane spatiale",
+    "valid_pixels": "pixels utilisés",
+    "invalid_pixels": "pixels écartés",
+    "min_pixel_mm": "pixel le plus sec",
+    "max_pixel_mm": "pixel le plus humide"
+  },
+  "traitement": {
+    "scripts": [
+      "outils/telecharger_chirps_ngandajika.py",
+      "outils/extraire_chirps_ngandajika.py",
+      "outils/rapport_chirps_ngandajika.py"
+    ],
+    "date": "2026-12-18",
+    "auteur": "Congo EcoSense",
+    "fichiers_sources": "fenêtres GeoTIFF par mois conservées hors dépôt, avec manifeste (URL, date serveur, SHA-256 de la fenêtre) ; SHA-256 du fichier Afrique d'origine pour les mois téléchargés en entier (les premiers, lus par plages d'octets, n'en ont pas)"
+  },
+  "limites": [
+    "Dans CHIRPS v3, les données satellitaires manquantes sont comblées par ERA5 à 0,25° (README CHIRPS v3.0).",
+    "Ne pas comparer directement à une série de station : CHIRPS est une moyenne sur environ 5 660 km².",
+    "Ne pas fusionner avec les observations INERA ; les comparer séparément sur leur période commune (1981–1990)."
+  ]
+}

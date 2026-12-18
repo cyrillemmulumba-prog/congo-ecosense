@@ -29,3 +29,12 @@ Les valeurs de CHIRPS sont des estimations en grille. Pour créer une moyenne te
 Le fichier `modele-observations-climat.csv` donne les colonnes recommandées pour une série INERA normalisée. Garder les valeurs brutes et les indicateurs QA/QC ; ne pas supprimer silencieusement les observations signalées.
 
 Pour CHIRPS, le fichier d'agrégation doit avoir au minimum `year`, `month`, `mean_precip_mm`, `median_precip_mm`, `valid_pixels`, `boundary_version` et `source_file`.
+
+## CHIRPS v3 — précipitations mensuelles de Ngandajika
+
+- `chirps-ngandajika-mensuel.csv` : 551 mois (1981-01 à 2026-11), moyenne des 185 pixels CHIRPS v3 (0,05°) dont le centre est dans le territoire de Ngandajika (geoBoundaries COD ADM2).
+- `chirps-ngandajika-mensuel.meta.json` : source, licence (CC BY 4.0), périmètre, méthode, limites.
+- `chirps-ngandajika-rapport-qualite.json` : mois manquants, pixels, climatologie, mois atypiques (signalés, non supprimés), cumuls annuels.
+- Chaîne reproductible : `outils/telecharger_chirps_ngandajika.py` → `outils/extraire_chirps_ngandajika.py` → `outils/rapport_chirps_ngandajika.py`.
+
+Ce sont des estimations spatiales, pas des relevés de station : ne pas les fusionner avec les observations INERA.

@@ -30,3 +30,7 @@
 .tg-details table { min-width: 0; font-size: 13px; }
 .tg-details th, .tg-details td { padding: 6px 10px; text-align: right; }
 .tg-details th:first-child, .tg-details td:first-child, .tg-details th:nth-child(2), .tg-details td:nth-child(2) { text-align: left; }
+
+/* Graphiques de précipitations CHIRPS */
+.pluie-grid { display: grid; gap: 28px; }
+.pluie-title { font-size: 15px; margin: 0 0 8px; color: var(--ink); }
