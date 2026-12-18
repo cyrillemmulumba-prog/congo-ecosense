@@ -14,7 +14,7 @@
       "license": "CC BY 4.0",
       "network_period": "Post-1960 INERA records: mostly 1960 to the 1990s, a few stations into the early 2000s; pre-1960 INEAC archives (some from 1908) are held in Belgium",
       "station_of_interest": "Gandajika",
-      "station_presence_evidence": "Gandajika (6°45′S, 23°57′E) is named in figure captions E3(a), F3(a) and G3(a) of the study; presence and period in the Zenodo files still to be confirmed from the metadata workbook.",
+      "station_presence_evidence": "Gandajika (ID 405; 6°45′S, 23°57′E; 780 m) is one of the five stations used to validate the automated transcription against INERA manual transcriptions (Muheki et al. 2026, section 2.4.1, Fig. 6). Daily temperatures 1960–1990 in the Zenodo file; no values after 1990.",
       "variables_network": [
         "daily maximum temperature",
         "daily minimum temperature",
@@ -22,13 +22,19 @@
         "daily precipitation",
         "sub-daily temperature readings"
       ],
-      "status": "published_source_identified_station_specific_extraction_pending",
+      "status": "station_extracted_temperature_monthly_series_published_precipitation_withheld",
       "caveat": "Do not attribute the network-wide date range or network-level QA metrics to Gandajika without inspecting the station metadata and individual records.",
       "study": {
         "citation": "Muheki et al. (2026), Earth Syst. Dynam., 17, 1455–1511",
         "doi": "10.5194/esd-17-1455-2026",
         "status": "peer-reviewed article, published 2026-10-12"
-      }
+      },
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": "2026-12-18, API Zenodo (record 18770063, version 1.0, accès ouvert)",
+      "derived_files": [
+        "data/gandajika-temperatures-mensuelles.csv",
+        "data/gandajika-temperatures-mensuelles.meta.json"
+      ]
     },
     {
       "id": "chirps-v3-monthly-africa",

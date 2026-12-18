@@ -1,0 +1,79 @@
+{
+  "fichier": "gandajika-temperatures-mensuelles.csv",
+  "titre": "Températures mensuelles de la station INERA de Gandajika (n° 405), après contrôle de qualité",
+  "station": {
+    "nom": "Gandajika",
+    "identifiant_inera": "405",
+    "latitude": "6°45′ S",
+    "longitude": "23°57′ E",
+    "altitude_m": 780,
+    "source_coordonnees": "metadata_INERA_stations.xlsx (Zenodo 10.5281/zenodo.18770063)"
+  },
+  "source": {
+    "jeu_de_donnees": "Daily and Sub-daily Temperature and Daily Precipitation Records from 37 INERA stations across the Democratic Republic of the Congo",
+    "version": "1.0",
+    "doi": "10.5281/zenodo.18770063",
+    "feuille": "Gandajika (405)",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "article": "Muheki et al. (2026), Earth Syst. Dynam., 17, 1455–1511, doi:10.5194/esd-17-1455-2026"
+  },
+  "unite": "°C (unité indiquée dans Muheki et al. 2026, section 2.3.4 ; non précisée dans le classeur)",
+  "colonnes": {
+    "annee": "année",
+    "mois": "mois (1–12)",
+    "tmax": "moyenne mensuelle des maximums journaliers valides, °C",
+    "tmin": "moyenne mensuelle des minimums journaliers valides, °C",
+    "tmoy": "moyenne mensuelle des températures moyennes journalières valides, °C",
+    "jours_valides_*": "nombre de jours valides de la variable dans le mois ; valeur vide si < 80 % des jours"
+  },
+  "regles_controle": [
+    "valeur hors de 10–45 °C écartée",
+    "Tmin > Tmax le même jour : Tmax et Tmin écartées",
+    "valeur à plus de 4 écarts-types de la moyenne du mois calendaire (tous les ans) écartée",
+    "mois retenu si au moins 80% des jours sont valides"
+  ],
+  "resultats_controle_journalier": {
+    "tmax": {
+      "brutes": 5742,
+      "hors_bornes": 0,
+      "tmin_sup_tmax": 0,
+      "aberrantes_4sd": 0,
+      "valides": 5742
+    },
+    "tmin": {
+      "brutes": 5704,
+      "hors_bornes": 0,
+      "tmin_sup_tmax": 0,
+      "aberrantes_4sd": 0,
+      "valides": 5704
+    },
+    "tmoy": {
+      "brutes": 5693,
+      "hors_bornes": 0,
+      "tmin_sup_tmax": 0,
+      "aberrantes_4sd": 2,
+      "valides": 5691
+    }
+  },
+  "mois_retenus": {
+    "tmax": 131,
+    "tmin": 140,
+    "tmoy": 138
+  },
+  "annees_couvertes": {
+    "tmax": "1961–1990 (27 années avec au moins un mois)",
+    "tmin": "1960–1990 (28 années avec au moins un mois)",
+    "tmoy": "1960–1990 (28 années avec au moins un mois)"
+  },
+  "limites": [
+    "Données historiques non homogénéisées (Muheki et al. 2026, section 4.2) : ne pas en déduire de tendance sans analyse d'homogénéité.",
+    "Tmoy est la valeur transcrite, égale à (Tmax + Tmin) / 2 à 0,1 °C près pour environ 93 % des jours.",
+    "Les précipitations INERA ne sont pas publiées : jours manquants nombreux et zéros ambigus."
+  ],
+  "traitement": {
+    "script": "outils/qc_temperatures_gandajika.py",
+    "date": "2026-12-18",
+    "auteur": "Congo EcoSense"
+  }
+}
