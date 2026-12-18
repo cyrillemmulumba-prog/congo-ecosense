@@ -76,6 +76,27 @@
         "data/occupation-sol-ngandajika.meta.json"
       ],
       "caveat": "Automatic 2021 classification; smallholder cropland and fallows likely under-represented; tree savanna vs gallery forest may be confused."
+    },
+    {
+      "id": "modis-mcd64a1-061",
+      "title": "MODIS/Terra+Aqua Burned Area Monthly L3 Global 500m SIN Grid V061 (MCD64A1)",
+      "provider": "NASA Land Processes DAAC (LP DAAC)",
+      "version": "061",
+      "resolution": "500 m (463.3 m sinusoidal grid), monthly",
+      "temporal_coverage": "2000-11 to 2026-10 (tile h20v09, Planetary Computer copy)",
+      "doi": "10.5067/MODIS/MCD64A1.061",
+      "url": "https://doi.org/10.5067/MODIS/MCD64A1.061",
+      "access": "Microsoft Planetary Computer STAC collection modis-64A1-061 (COG copy)",
+      "metadata_verified": "2026-12-19, NASA CMR (title, version, DOI, authors, start date)",
+      "license": "Politique LP DAAC : aucune restriction de réutilisation, de vente ou de redistribution ; citation demandée (Giglio et al., MCD64A1 v061, DOI 10.5067/MODIS/MCD64A1.061, NASA EOSDIS LP DAAC).",
+      "citation": "Giglio, L., Justice, C., Boschetti, L., Roy, D. (2021). MODIS/Terra+Aqua Burned Area Monthly L3 Global 500m SIN Grid V061. NASA LP DAAC. https://doi.org/10.5067/MODIS/MCD64A1.061",
+      "status": "burned_area_regime_published_on_diagnostic_page",
+      "derived_files": [
+        "data/feux-ngandajika-annuel.csv",
+        "data/feux-ngandajika-mensuel.csv",
+        "data/feux-ngandajika.meta.json"
+      ],
+      "caveat": "500 m pixels miss small, low-intensity and understorey fires (minimum estimates); months 2023-09, 2024-07, 2025-05, 2025-08, 2025-09 and 2025-10 missing from the copy used."
     }
   ]
 }
