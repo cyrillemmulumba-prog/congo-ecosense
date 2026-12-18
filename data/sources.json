@@ -57,6 +57,25 @@
         "data/chirps-ngandajika-mensuel.meta.json",
         "data/chirps-ngandajika-rapport-qualite.json"
       ]
+    },
+    {
+      "id": "esa-worldcover-2021-v200",
+      "title": "ESA WorldCover 10 m 2021 v200",
+      "provider": "European Space Agency / ESA WorldCover consortium",
+      "version": "v200",
+      "map_year": 2021,
+      "resolution": "10 m",
+      "doi": "10.5281/zenodo.7254221",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/",
+      "license": "CC BY 4.0",
+      "license_verified": "2026-12-19, API Zenodo (record 7254221)",
+      "citation": "Zanaga, D. et al. (2022). ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221",
+      "status": "territorial_land_cover_shares_published_on_diagnostic_page",
+      "derived_files": [
+        "data/occupation-sol-ngandajika.csv",
+        "data/occupation-sol-ngandajika.meta.json"
+      ],
+      "caveat": "Automatic 2021 classification; smallholder cropland and fallows likely under-represented; tree savanna vs gallery forest may be confused."
     }
   ]
 }

@@ -1,0 +1,9 @@
+code,classe,classe_worldcover,pixels,surface_km2,pourcentage
+30,Prairies et savanes herbeuses,Grassland,51808470,4398.88,77.72
+20,Arbustes,Shrubland,6938758,589.15,10.41
+10,Couvert arboré,Tree cover,6506184,552.45,9.76
+40,Cultures,Cropland,856298,72.71,1.28
+80,Eaux permanentes,Permanent water bodies,342773,29.11,0.51
+50,Zones bâties,Built-up,138052,11.72,0.21
+90,Zones humides herbacées,Herbaceous wetland,59590,5.06,0.09
+60,Sol nu ou végétation clairsemée,Bare / sparse vegetation,12596,1.07,0.02

@@ -38,3 +38,9 @@ Pour CHIRPS, le fichier d'agrégation doit avoir au minimum `year`, `month`, `me
 - Chaîne reproductible : `outils/telecharger_chirps_ngandajika.py` → `outils/extraire_chirps_ngandajika.py` → `outils/rapport_chirps_ngandajika.py`.
 
 Ce sont des estimations spatiales, pas des relevés de station : ne pas les fusionner avec les observations INERA.
+
+## ESA WorldCover 2021 — occupation du sol de Ngandajika
+
+- `occupation-sol-ngandajika.csv` : surface (km², sur l'ellipsoïde) et part de chaque classe WorldCover dans le territoire (pixels de 10 m dont le centre est dans le polygone geoBoundaries).
+- `occupation-sol-ngandajika.meta.json` : source (DOI 10.5281/zenodo.7254221, CC BY 4.0), attribution, méthode, limites, empreintes des extraits.
+- Script : `outils/occupation_sol_ngandajika.py` (extraits des tuiles S09E021 et S09E024 conservés hors dépôt).
