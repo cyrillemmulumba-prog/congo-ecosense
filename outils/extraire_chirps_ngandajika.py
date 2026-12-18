@@ -11,8 +11,10 @@ Exemple :
     --boundary ./limites/ngandajika.geojson \
     --output ./data/chirps-ngandajika-monthly.csv
 
-La sortie donne la moyenne arithmétique des pixels valides intersectant le
-polygone, pas une mesure de pluviomètre. Aucun raster ni périmètre n'est inclus.
+La sortie donne la moyenne arithmétique des pixels valides dont le centre est dans le
+polygone, pas une mesure de pluviomètre. Un pixel est invalide s'il est non fini,
+négatif ou égal à la valeur « nodata » du raster (les fichiers CHIRPS v3 Afrique n'en
+déclarent pas). Aucun raster ni périmètre n'est inclus.
 """
 from __future__ import annotations
 import argparse
@@ -62,10 +64,12 @@ def main() -> int:
                 geom_proj = gpd.GeoSeries([geom], crs=boundary.crs).to_crs(src.crs).iloc[0]
                 clipped, _ = mask(src, [geom_proj.__geo_interface__], crop=True, filled=False, all_touched=False)
                 band = clipped[0]
-                values = band.compressed().astype("float64")
-                values = values[np.isfinite(values)]
+                inside = band.compressed().astype("float64")
+                ok = np.isfinite(inside) & (inside >= 0)
                 if src.nodata is not None:
-                    values = values[values != src.nodata]
+                    ok &= inside != src.nodata
+                values = inside[ok]
+                invalid = int(inside.size - values.size)
                 if values.size == 0:
                     print(f"AVERTISSEMENT : aucun pixel valide pour {raster_path.name}", file=sys.stderr)
                     continue
@@ -75,9 +79,12 @@ def main() -> int:
                     "mean_precip_mm": round(float(np.mean(values)), 4),
                     "median_precip_mm": round(float(np.median(values)), 4),
                     "valid_pixels": int(values.size),
+                    "invalid_pixels": invalid,
+                    "min_pixel_mm": round(float(values.min()), 4),
+                    "max_pixel_mm": round(float(values.max()), 4),
                     "boundary_file": args.boundary.name,
                     "source_file": raster_path.name,
-                    "method": "arithmetic_mean_of_valid_intersecting_pixels",
+                    "method": "arithmetic_mean_of_valid_pixels_with_centre_inside_boundary",
                 })
         except Exception as exc:
             print(f"AVERTISSEMENT : {raster_path.name} ignoré : {exc}", file=sys.stderr)

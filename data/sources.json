@@ -47,8 +47,16 @@
       "license": "CC BY 4.0",
       "period": "1981 to near-present; final product availability is updated monthly",
       "resolution": "0.05 degree grid",
-      "status": "public_source_available_spatial_extraction_pending",
-      "caveat": "A territorial mean must be extracted from the raster using a versioned Ngandajika boundary. CHIRPS is a gridded estimate, not a local rain-gauge measurement."
+      "status": "territorial_monthly_series_extracted_1981-01_to_2026-11_not_yet_displayed",
+      "caveat": "A territorial mean must be extracted from the raster using a versioned Ngandajika boundary. CHIRPS is a gridded estimate, not a local rain-gauge measurement.",
+      "article": "Funk et al. (2026), Scientific Data 13, 718, doi:10.1038/s41597-026-07096-4",
+      "license_verified": "2026-12-18, page officielle CHC (CHIRPS3 sous CC BY 4.0)",
+      "boundary": "geoBoundaries gbOpen COD ADM2, Ngandajika (COD-ADM2-63176286, build 2026-11-02, source OCHA DR Congo 2019, CC BY 3.0 IGO)",
+      "derived_files": [
+        "data/chirps-ngandajika-mensuel.csv",
+        "data/chirps-ngandajika-mensuel.meta.json",
+        "data/chirps-ngandajika-rapport-qualite.json"
+      ]
     }
   ]
 }
