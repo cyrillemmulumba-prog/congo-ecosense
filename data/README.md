@@ -44,3 +44,12 @@ Ce sont des estimations spatiales, pas des relevés de station : ne pas les fusi
 - `occupation-sol-ngandajika.csv` : surface (km², sur l'ellipsoïde) et part de chaque classe WorldCover dans le territoire (pixels de 10 m dont le centre est dans le polygone geoBoundaries).
 - `occupation-sol-ngandajika.meta.json` : source (DOI 10.5281/zenodo.7254221, CC BY 4.0), attribution, méthode, limites, empreintes des extraits.
 - Script : `outils/occupation_sol_ngandajika.py` (extraits des tuiles S09E021 et S09E024 conservés hors dépôt).
+
+## MODIS MCD64A1 v061 — feux de végétation de Ngandajika
+
+- `feux-ngandajika-mensuel.csv` : surface brûlée (km²) et part du territoire pour chaque mois de 2000-11 à 2026-10 ; surface de couvert arboré WorldCover 2021 située dans les pixels brûlés ; pixels non cartographiés.
+- `feux-ngandajika-annuel.csv` : surface brûlée au moins une fois dans l'année, part du territoire, part du couvert arboré touchée, mois manquants (`annee_complete = non` : années exclues des moyennes).
+- `feux-ngandajika.meta.json` : source (DOI 10.5067/MODIS/MCD64A1.061), accès, méthode, régime mensuel moyen, mois manquants, limites.
+- Script : `outils/feux_ngandajika.py` (fenêtres Burn_Date de la tuile h20v09 conservées hors dépôt, avec empreintes SHA-256).
+
+Pixels de 500 m : les petits feux et les feux peu intenses sont souvent manqués, les surfaces sont des minimums. Conditions d'utilisation LP DAAC à confirmer à la source (page indisponible lors du traitement).

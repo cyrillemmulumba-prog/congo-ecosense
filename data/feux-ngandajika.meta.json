@@ -1,0 +1,89 @@
+{
+  "fichiers": [
+    "feux-ngandajika-mensuel.csv",
+    "feux-ngandajika-annuel.csv"
+  ],
+  "titre": "Surfaces brûlées du territoire de Ngandajika d'après MODIS MCD64A1 v061",
+  "source": {
+    "produit": "MODIS/Terra+Aqua Burned Area Monthly L3 Global 500m SIN Grid V061 (MCD64A1)",
+    "version": "061",
+    "doi": "10.5067/MODIS/MCD64A1.061",
+    "citation": "Giglio, L., Justice, C., Boschetti, L., Roy, D. (2021). MODIS/Terra+Aqua Burned Area Monthly L3 Global 500m SIN Grid V061. NASA LP DAAC. https://doi.org/10.5067/MODIS/MCD64A1.061",
+    "verification": "Titre, version, DOI, auteurs et début de série (2000-11) vérifiés dans le catalogue NASA CMR le 2026-12-19.",
+    "conditions_utilisation": "Données NASA distribuées par le LP DAAC ; conditions à confirmer sur https://lpdaac.usgs.gov/data/data-citation-and-policies/ (page inaccessible, HTTP 503, le 2026-12-19).",
+    "acces": "Copie COG de Microsoft Planetary Computer, collection modis-64A1-061, tuile h20v09",
+    "codes_burn_date": "1–366 jour de brûlage ; 0 non brûlé ; -1 non cartographié ; -2 eau (métadonnées des fichiers)"
+  },
+  "perimetre": "geoBoundaries COD ADM2, Ngandajika (OCHA RDC 2019, CC BY 3.0 IGO)",
+  "surface_territoire_km2_grille_modis": 5681.6,
+  "couvert_arbore_worldcover_km2": 553.9,
+  "methode": [
+    "Pixels MODIS dont le centre est dans le polygone ; un pixel de 463,3 m couvre 0,2147 km² (grille sinusoïdale à surface égale).",
+    "Surface annuelle : pixels brûlés au moins une fois dans l'année (un pixel brûlé deux fois n'est compté qu'une fois).",
+    "Couvert arboré touché : fraction de couvert arboré WorldCover 2021 (10 m) dans chaque pixel MODIS brûlé, sommée.",
+    "Régime mensuel : moyenne, pour chaque mois de l'année, sur les années complètes uniquement."
+  ],
+  "periode_fichiers": "2000-11 à 2026-10",
+  "annees_completes": "2001–2022",
+  "mois_manquants_dans_la_periode": [
+    "2023-09",
+    "2024-07",
+    "2025-05",
+    "2025-08",
+    "2025-09",
+    "2025-10"
+  ],
+  "annees_incompletes": {
+    "2000": "01 02 03 04 05 06 07 08 09 10",
+    "2023": "09",
+    "2024": "07",
+    "2025": "05 08 09 10",
+    "2026": "11 12"
+  },
+  "regime_mensuel_moyen_km2": {
+    "01": 0.1,
+    "02": 1.6,
+    "03": 2.1,
+    "04": 89.5,
+    "05": 269.0,
+    "06": 154.3,
+    "07": 403.9,
+    "08": 387.4,
+    "09": 107.5,
+    "10": 10.7,
+    "11": 0.7,
+    "12": 0.3
+  },
+  "regime_mensuel_part_pct": {
+    "01": 0.0,
+    "02": 0.1,
+    "03": 0.1,
+    "04": 6.3,
+    "05": 18.8,
+    "06": 10.8,
+    "07": 28.3,
+    "08": 27.1,
+    "09": 7.5,
+    "10": 0.7,
+    "11": 0.0,
+    "12": 0.0
+  },
+  "moyenne_annuelle_annees_completes": {
+    "surface_km2": 1399.4,
+    "part_territoire_pct": 24.6,
+    "part_couvert_arbore_pct": 15.0
+  },
+  "limites": [
+    "Pixels de 500 m : les petits feux, les feux de faible intensité et les feux sous couvert arboré sont souvent manqués ; les surfaces sont des minimums.",
+    "Un pixel compté brûlé n'est pas brûlé sur toute sa surface.",
+    "Le couvert arboré de référence est celui de 2021 : avant cette date, une partie a pu changer.",
+    "Mois absents de la copie Planetary Computer : les années correspondantes sont signalées incomplètes et exclues des moyennes.",
+    "La série officielle commence en novembre 2000 : l'année 2000 est incomplète."
+  ],
+  "traitement": {
+    "script": "outils/feux_ngandajika.py",
+    "date": "2026-12-19",
+    "auteur": "Congo EcoSense",
+    "extraits": "fenêtres Burn_Date conservées hors dépôt"
+  }
+}
