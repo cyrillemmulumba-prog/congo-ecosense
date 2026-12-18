@@ -1,0 +1,31 @@
+# Données climatiques — Congo EcoSense
+
+Ce dossier documente les sources et le schéma de travail. Il ne contient pas encore de série météorologique extraite pour Ngandajika.
+
+## Source 1 — Archives météorologiques INERA
+
+- Dépôt : https://doi.org/10.5281/zenodo.18770063
+- Fichiers annoncés dans le dépôt : `INERA_Stations_Data.xlsx` et `metadata_INERA_stations.xlsx`.
+- Licence annoncée : CC BY 4.0.
+- Le réseau comprend 37 stations. La station de Gandajika apparaît dans les analyses de températures quotidiennes et dans le sous-ensemble de validation de l'étude scientifique.
+- L'étendue chronologique générale du jeu multi-stations est annoncée comme 1908–2023 ; les dates, variables et lacunes doivent être vérifiées station par station.
+- Étude associée : https://esd.copernicus.org/articles/17/1455/2026/
+
+**Ne pas** présenter 1908–2023 comme la période de Gandajika. Examiner d'abord le classeur de métadonnées et le classeur de données. Les indicateurs de validation publiés pour plusieurs stations ne sont pas des métriques spécifiques à Gandajika.
+
+## Source 2 — CHIRPS v3 mensuel Afrique
+
+- Documentation : https://www.chc.ucsb.edu/data/chirps3
+- Fichiers GeoTIFF mensuels Afrique : https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/africa/tifs/
+- DOI : 10.15780/G2JQ0P
+- Licence : CC BY 4.0.
+- Période : 1981 à proche présent ; préférer le produit final lorsque disponible.
+- Résolution : 0,05°.
+
+Les valeurs de CHIRPS sont des estimations en grille. Pour créer une moyenne territoriale de Ngandajika, utiliser une limite GeoJSON versionnée, documenter le référentiel, le millésime, le nombre de pixels valides et la méthode d'agrégation. Le script `../outils/extraire_chirps_ngandajika.py` réalise cette extraction si les dépendances et le GeoJSON sont fournis.
+
+## Schéma CSV canonique
+
+Le fichier `modele-observations-climat.csv` donne les colonnes recommandées pour une série INERA normalisée. Garder les valeurs brutes et les indicateurs QA/QC ; ne pas supprimer silencieusement les observations signalées.
+
+Pour CHIRPS, le fichier d'agrégation doit avoir au minimum `year`, `month`, `mean_precip_mm`, `median_precip_mm`, `valid_pixels`, `boundary_version` et `source_file`.
