@@ -7,11 +7,11 @@ Ce dossier documente les sources et le schéma de travail. Il ne contient pas en
 - Dépôt : https://doi.org/10.5281/zenodo.18770063
 - Fichiers annoncés dans le dépôt : `INERA_Stations_Data.xlsx` et `metadata_INERA_stations.xlsx`.
 - Licence annoncée : CC BY 4.0.
-- Le réseau comprend 37 stations. La station de Gandajika apparaît dans les analyses de températures quotidiennes et dans le sous-ensemble de validation de l'étude scientifique.
-- L'étendue chronologique générale du jeu multi-stations est annoncée comme 1908–2023 ; les dates, variables et lacunes doivent être vérifiées station par station.
+- Le réseau comprend 37 stations. La station de Gandajika (6°45′ S, 23°57′ E) est nommée dans les figures E3, F3 et G3 de l'étude ; sa présence et sa période dans le jeu Zenodo restent à confirmer dans les métadonnées.
+- Les relevés post-1960 de l'INERA couvrent surtout 1960 aux années 1990, quelques stations jusqu'au début des années 2000 ; les archives antérieures (INEAC, à partir de 1908 pour certaines stations) sont conservées en Belgique ; les dates, variables et lacunes doivent être vérifiées station par station.
 - Étude associée : https://esd.copernicus.org/articles/17/1455/2026/
 
-**Ne pas** présenter 1908–2023 comme la période de Gandajika. Examiner d'abord le classeur de métadonnées et le classeur de données. Les indicateurs de validation publiés pour plusieurs stations ne sont pas des métriques spécifiques à Gandajika.
+**Ne pas** présenter la période du réseau comme celle de Gandajika. Examiner d'abord le classeur de métadonnées et le classeur de données. Les indicateurs de validation publiés pour plusieurs stations ne sont pas des métriques spécifiques à Gandajika.
 
 ## Source 2 — CHIRPS v3 mensuel Afrique
 

@@ -12,12 +12,23 @@
       "doi": "10.5281/zenodo.18770063",
       "url": "https://doi.org/10.5281/zenodo.18770063",
       "license": "CC BY 4.0",
-      "network_period": "1908-2023; coverage varies by station and variable",
+      "network_period": "Post-1960 INERA records: mostly 1960 to the 1990s, a few stations into the early 2000s; pre-1960 INEAC archives (some from 1908) are held in Belgium",
       "station_of_interest": "Gandajika",
-      "station_presence_evidence": "Gandajika is included in the published study's temperature-series figures and in the manually transcribed validation subset.",
-      "variables_network": ["daily maximum temperature", "daily minimum temperature", "daily mean temperature", "daily precipitation", "sub-daily temperature readings"],
+      "station_presence_evidence": "Gandajika (6°45′S, 23°57′E) is named in figure captions E3(a), F3(a) and G3(a) of the study; presence and period in the Zenodo files still to be confirmed from the metadata workbook.",
+      "variables_network": [
+        "daily maximum temperature",
+        "daily minimum temperature",
+        "daily mean temperature",
+        "daily precipitation",
+        "sub-daily temperature readings"
+      ],
       "status": "published_source_identified_station_specific_extraction_pending",
-      "caveat": "Do not attribute the network-wide date range or network-level QA metrics to Gandajika without inspecting the station metadata and individual records."
+      "caveat": "Do not attribute the network-wide date range or network-level QA metrics to Gandajika without inspecting the station metadata and individual records.",
+      "study": {
+        "citation": "Muheki et al. (2026), Earth Syst. Dynam., 17, 1455–1511",
+        "doi": "10.5194/esd-17-1455-2026",
+        "status": "peer-reviewed article, published 2026-10-12"
+      }
     },
     {
       "id": "chirps-v3-monthly-africa",
