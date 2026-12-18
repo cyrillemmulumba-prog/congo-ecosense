@@ -1,0 +1,36 @@
+# Secrets
+.env
+.env.*
+!.env.example
+secrets.py
+*.key
+*.pem
+credentials/
+
+# Python
+.venv/
+venv/
+venv3*/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Données lourdes
+data/research/
+playwright/
+*.jsonl
+*.db-wal
+*.db-shm
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
