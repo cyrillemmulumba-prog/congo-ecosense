@@ -1,120 +1,186 @@
-{
-const G=JSON.parse(document.getElementById('geo').textContent);
-const FR={"Upper Uele":"Haut-Uele","Lower Uele":"Bas-Uele","North Kivu":"Nord-Kivu","South Kivu":"Sud-Kivu","Central Kasai":"Kasaï-Central","Kasai":"Kasaï","Kasai-Oriental":"Kasaï-Oriental"};
-const NS='http://www.w3.org/2000/svg';
-const svg=document.getElementById('map'),info=document.getElementById('info');
-const fmt=n=>n.toLocaleString('fr-CA');
-let view='drc',vb,home,sel=null,moved=false;
-const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-function setVB(){svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);}
-function showInfo(it){
-  const ng=it.name==='Ngandajika';
-  info.innerHTML=`<strong></strong><span class="note"></span><dl><dt>Superficie</dt><dd></dd><dt>Niveau</dt><dd></dd></dl><p class="note" style="margin-top:14px"></p>`;
-  info.querySelector('strong').textContent=it.name;
-  info.querySelector('span').textContent=it.kind==='p'?'Province de la RDC':'Territoire, province de Lomami';
-  const dd=info.querySelectorAll('dd');dd[0].textContent='≈ '+fmt(it.km)+' km²';dd[1].textContent=it.kind==='p'?'Province':'Territoire';
-  info.querySelector('p').textContent=ng?'Zone pilote de Congo EcoSense. Le point rouge marque le centre de recherche de l\'INERA (6°48′ S, 23°57′ E).':it.name==='Lomami'?'Province de la zone pilote. Touchez-la pour voir ses territoires.':'Superficie calculée à partir des limites geoBoundaries.';
+(() => {
+'use strict';
+const geoEl = document.getElementById('geo');
+const svg = document.getElementById('map');
+const info = document.getElementById('info');
+if (!geoEl || !svg || !info) return;
+let G;
+try { G = JSON.parse(geoEl.textContent); } catch (error) {
+  info.innerHTML = '<p>Les géométries de la carte ne peuvent pas être lues.</p>'; return;
 }
-function draw(){
-  svg.textContent='';
-  const lom=view==='lom',D=lom?G.lom:G.drc,b=D.b;
-  home={x:b[0],y:-b[3],w:b[2]-b[0],h:b[3]-b[1]};vb={...home};setVB();
-  const items=(lom?D.t:D.p).map(r=>({name:FR[r[0]]||r[0],d:r[1],c:r[2],km:r[3],kind:lom?'t':'p'}));
-  const g=el('g',{});svg.append(g);
-  items.forEach(it=>{
-    const p=el('path',{d:it.d,tabindex:0,role:'button'});
-    p.setAttribute('aria-label',it.name);
-    if((lom&&it.name==='Ngandajika')||(!lom&&it.name==='Lomami'))p.classList.add('hl');
-    const act=()=>{if(moved)return;if(!lom&&it.name==='Lomami'){setView('lom');return}
-      g.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));p.classList.add('sel');g.append(p);showInfo(it);};
-    p.addEventListener('click',act);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});
-    g.append(p);
+const NS = 'http://www.w3.org/2000/svg';
+const FR = {'Upper Uele':'Haut-Uele','Lower Uele':'Bas-Uele','North Kivu':'Nord-Kivu','South Kivu':'Sud-Kivu','Central Kasai':'Kasaï-Central','Kasai':'Kasaï','Kasai-Oriental':'Kasaï-Oriental'};
+const fmt = n => Number(n).toLocaleString('fr-CA');
+let view = 'drc', vb, home, dragging = null, moved = false;
+const el = (tag, attrs = {}) => { const node = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k,v]) => node.setAttribute(k,v)); return node; };
+function setViewBox() { if (vb) svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); }
+function showInfo(item) {
+  const kind = item.kind === 'p' ? 'Province de la RDC' : 'Territoire · province de Lomami';
+  const note = item.name === 'Ngandajika'
+    ? 'Zone pilote envisagée de Congo EcoSense. Le repère cartographique est indicatif ; il ne représente pas une délimitation foncière ni une parcelle de projet.'
+    : item.name === 'Lomami'
+      ? 'Province de la zone pilote. Passez à la vue Lomami pour explorer ses territoires.'
+      : 'Superficie indicative calculée à partir de la géométrie administrative intégrée.';
+  info.innerHTML = '';
+  const label = document.createElement('div'); label.className = 'map-kind'; label.textContent = kind;
+  const title = document.createElement('h3'); title.textContent = item.name;
+  const dl = document.createElement('dl');
+  [['Superficie','≈ '+fmt(item.km)+' km²'],['Niveau', item.kind === 'p' ? 'Province' : 'Territoire']].forEach(([k,v]) => {
+    const dt = document.createElement('dt'); dt.textContent = k;
+    const dd = document.createElement('dd'); dd.textContent = v;
+    dl.append(dt,dd);
   });
-  const s=home.w/svg.clientWidth||home.w/600;
-  items.forEach(it=>{if(lom||it.name==='Lomami'||it.name==='Kinshasa'){const t=el('text',{x:it.c[0],y:it.c[1],'text-anchor':'middle','font-size':13*s,'stroke-width':3*s});t.textContent=it.name;svg.append(t)}});
-  const pt=lom?[23962,6809]:[2396,681];
-  svg.append(el('circle',{cx:pt[0],cy:pt[1],r:(lom?7:5)*s}));
-  const it=items.find(i=>i.name===(lom?'Ngandajika':'Lomami'));showInfo(it);
+  const p = document.createElement('p'); p.textContent = note;
+  info.append(label,title,dl,p);
 }
-function setView(v){view=v;document.getElementById('vDrc').classList.toggle('on',v==='drc');document.getElementById('vLom').classList.toggle('on',v==='lom');draw();}
-function zoom(f){const r=vb.w*f/home.w;if((f<1&&r<0.04)||(f>1&&r>1.6))return;const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;vb.w*=f;vb.h*=f;vb.x=cx-vb.w/2;vb.y=cy-vb.h/2;setVB();}
-document.getElementById('vDrc').onclick=()=>setView('drc');
-document.getElementById('vLom').onclick=()=>setView('lom');
-document.getElementById('zIn').onclick=()=>zoom(.7);
-document.getElementById('zOut').onclick=()=>zoom(1/.7);
-document.getElementById('zReset').onclick=()=>{vb={...home};setVB();};
-let drag=null;
-svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};moved=false;});
-svg.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5){moved=true;svg.setPointerCapture?.(e.pointerId)}if(!moved)return;const k=vb.w/svg.clientWidth;vb.x=drag.vx-dx*k;vb.y=drag.vy-dy*k;setVB();});
-const end=()=>{drag=null;setTimeout(()=>moved=false,0)};
-svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
-svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?.85:1/.85)},{passive:false});
-draw();
+function draw() {
+  svg.textContent = '';
+  const isLomami = view === 'lom';
+  const data = isLomami ? G.lom : G.drc;
+  if (!data) { info.textContent = 'La géométrie de cette vue est indisponible.'; return; }
+  const b = data.b;
+  home = {x:b[0], y:-b[3], w:b[2]-b[0], h:b[3]-b[1]};
+  vb = {...home}; setViewBox();
+  const items = (isLomami ? data.t : data.p).map(row => ({name:FR[row[0]] || row[0], d:row[1], c:row[2], km:row[3], kind:isLomami?'t':'p'}));
+  const group = el('g'); svg.append(group);
+  items.forEach(item => {
+    const path = el('path', {d:item.d, tabindex:'0', role:'button', 'aria-label':item.name});
+    if ((isLomami && item.name === 'Ngandajika') || (!isLomami && item.name === 'Lomami')) path.classList.add('hl');
+    const activate = () => {
+      if (moved) return;
+      if (!isLomami && item.name === 'Lomami') { setView('lom'); return; }
+      group.querySelectorAll('.sel').forEach(node => node.classList.remove('sel'));
+      path.classList.add('sel'); group.append(path); showInfo(item);
+    };
+    path.addEventListener('click', activate);
+    path.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activate(); } });
+    group.append(path);
+  });
+  const scale = (home.w / Math.max(svg.clientWidth, 400));
+  items.forEach(item => {
+    if (isLomami || item.name === 'Lomami' || item.name === 'Kinshasa') {
+      const text = el('text', {x:item.c[0],y:item.c[1],'text-anchor':'middle','font-size':13*scale,'stroke-width':3*scale});
+      text.textContent = item.name; svg.append(text);
+    }
+  });
+  const point = isLomami ? [23962,6809] : [2396,681];
+  svg.append(el('circle', {cx:point[0], cy:point[1], r:(isLomami?7:5)*scale}));
+  const initial = items.find(item => item.name === (isLomami ? 'Ngandajika' : 'Lomami'));
+  if (initial) showInfo(initial);
+}
+function setView(next) {
+  view = next;
+  document.getElementById('vDrc').classList.toggle('active', next === 'drc');
+  document.getElementById('vLom').classList.toggle('active', next === 'lom');
+  draw();
+}
+function zoom(factor) {
+  if (!vb || !home) return;
+  const nextW = vb.w * factor, ratio = nextW / home.w;
+  if (ratio < .08 || ratio > 1.5) return;
+  const cx = vb.x + vb.w/2, cy = vb.y + vb.h/2;
+  vb.w = nextW; vb.h *= factor; vb.x = cx-vb.w/2; vb.y = cy-vb.h/2; setViewBox();
+}
+document.getElementById('vDrc').addEventListener('click', () => setView('drc'));
+document.getElementById('vLom').addEventListener('click', () => setView('lom'));
+document.getElementById('zIn').addEventListener('click', () => zoom(.78));
+document.getElementById('zOut').addEventListener('click', () => zoom(1/.78));
+document.getElementById('zReset').addEventListener('click', () => { vb = {...home}; setViewBox(); });
+svg.addEventListener('pointerdown', event => { if (!vb) return; dragging = {x:event.clientX,y:event.clientY,vx:vb.x,vy:vb.y}; moved = false; });
+svg.addEventListener('pointermove', event => {
+  if (!dragging || !vb) return;
+  const dx = event.clientX-dragging.x, dy = event.clientY-dragging.y;
+  if (Math.abs(dx)+Math.abs(dy) > 5) { moved = true; try { svg.setPointerCapture(event.pointerId); } catch (_) {} }
+  if (!moved) return;
+  const factor = vb.w / Math.max(svg.clientWidth,1);
+  vb.x = dragging.vx-dx*factor; vb.y = dragging.vy-dy*factor; setViewBox();
+});
+const endDrag = () => { dragging = null; window.setTimeout(() => { moved = false; }, 0); };
+svg.addEventListener('pointerup', endDrag); svg.addEventListener('pointercancel', endDrag);
+svg.addEventListener('wheel', event => { event.preventDefault(); zoom(event.deltaY < 0 ? .88 : 1/.88); }, {passive:false});
 
-/* Données */
-const st=document.getElementById('dStatus'),ch=document.getElementById('chart'),meta=document.getElementById('dMeta');
-let data=null;
-function chart(){
-  ch.textContent='';if(!data||!ch.clientWidth)return;
-  const W=ch.clientWidth,H=260,pl=48,pb=26,pt=12,n=data.ans.length,max=Math.max(...data.ha,1);
-  const s=el('svg',{viewBox:`0 0 ${W} ${H}`});
-  const bw=(W-pl)/n;
-  [0,.5,1].forEach(f=>{const y=pt+(H-pt-pb)*(1-f);s.append(el('line',{x1:pl,x2:W,y1:y,y2:y,stroke:'currentColor','stroke-opacity':.15}));const t=el('text',{x:pl-6,y:y+4,'text-anchor':'end'});t.textContent=fmt(Math.round(max*f));s.append(t)});
-  data.ans.forEach((a,i)=>{const h=(H-pt-pb)*data.ha[i]/max;const r=el('rect',{class:'bar',x:pl+i*bw+bw*.12,y:H-pb-h,width:bw*.76,height:Math.max(h,0)});const tt=el('title',{});tt.textContent=a+' : '+fmt(Math.round(data.ha[i]))+' ha';r.append(tt);s.append(r);
-    if(n<=12||i%Math.ceil(n/8)===0||i===n-1){const t=el('text',{x:pl+i*bw+bw/2,y:H-6,'text-anchor':'middle'});t.textContent=a;s.append(t)}});
-  ch.append(s);
-}
-const ro=new ResizeObserver(chart);ro.observe(ch);
-function render(){
-  if(!data){st.textContent='En attente des premières données';meta.textContent='Le graphique apparaîtra dès que les données de Global Forest Watch auront été importées.';chart();return}
-  const tot=data.ha.reduce((a,b)=>a+b,0);
-  st.textContent='Données à jour';
-  meta.textContent=`Total ${data.ans[0]}–${data.ans[data.ans.length-1]} : ${fmt(Math.round(tot))} ha perdus. Source : ${data.src||'Global Forest Watch'}. Mis à jour le ${data.maj||''}.`;
-  chart();
-}
-function parse(txt){
-  const rows=txt.trim().split(/\r?\n/).map(l=>l.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(c=>c.replace(/^"|"$/g,'').trim()));
-  const h=rows[0].map(x=>x.toLowerCase());
-  const ti=h.findIndex(x=>/threshold|seuil/.test(x));
-  const keep=r=>!(ti>=0&&r[ti]&&+r[ti]!==30);
-  const m={};
-  // Format large (ancien export GFW) : une colonne par annee, ex. tc_loss_ha_2001
-  const wide=h.map((x,i)=>{const k=x.match(/loss.*?(19|20)(\d\d)$/);return k?[i,+(k[1]+k[2])]:null}).filter(Boolean);
-  if(wide.length>=3){
-    rows.slice(1).filter(keep).forEach(r=>wide.forEach(([i,y])=>{const v=+r[i];if(isFinite(v))m[y]=(m[y]||0)+v}));
-  }else{
-    // Format long : une colonne annee + une colonne perte en hectares
-    const yi=h.findIndex(x=>/year|ann/.test(x));
-    const cand=h.map((x,i)=>[x,i]).filter(([x,i])=>i!==yi&&!/year/.test(x)&&/loss|perte/.test(x)&&/ha|area|surface/.test(x));
-    // seuil dans le nom de colonne (ex. treecover_loss_30__ha) : on garde 30 %
-    const c=cand.find(([x])=>/(^|[^0-9])30([^0-9]|$)/.test(x))||cand.find(([x])=>!/\d/.test(x))||cand[0];
-    if(yi<0||!c)throw new Error('Colonnes année et perte (ha) introuvables');
-    rows.slice(1).filter(keep).forEach(r=>{const y=+r[yi],v=+r[c[1]];if(y>1990&&isFinite(v))m[y]=(m[y]||0)+v});
+// CSV parser: supports comma, semicolon or tab separators and quoted fields.
+function parseCSV(text) {
+  const firstLine = text.split(/\r?\n/,1)[0] || '';
+  const candidates = [',',';','\t'];
+  const delimiter = candidates.sort((a,b) => firstLine.split(b).length-firstLine.split(a).length)[0];
+  const rows=[]; let row=[], cell='', quoted=false;
+  for (let i=0; i<text.length; i++) {
+    const ch=text[i];
+    if (ch === '"') { if (quoted && text[i+1] === '"') { cell += '"'; i++; } else quoted = !quoted; }
+    else if (!quoted && ch === delimiter) { row.push(cell.trim()); cell=''; }
+    else if (!quoted && (ch === '\n' || ch === '\r')) {
+      if (ch === '\r' && text[i+1] === '\n') i++;
+      row.push(cell.trim()); if (row.some(v=>v!=='')) rows.push(row); row=[]; cell='';
+    } else cell += ch;
   }
-  const ans=Object.keys(m).map(Number).filter(y=>y>1990).sort((a,b)=>a-b);
-  if(!ans.length)throw new Error('Aucune ligne utilisable');
-  return {ans,ha:ans.map(a=>m[a])};
-}
-(async()=>{
-  const timer=setTimeout(()=>{if(!data)render()},10000);
-  const db=await window.claude?.use?.('db');
-  if(!db){
-    try{const r=await fetch('donnees.json',{cache:'no-store'});if(r.ok){const d=await r.json();if(d&&d.ans&&d.ans.length)data=d}}catch(e){}
-    clearTimeout(timer);render();return}
-  const ref=db.doc('donnees/couvert');
-  ref.onSnapshot(s=>{clearTimeout(timer);data=s.exists?s.data():null;render()},()=>{clearTimeout(timer);render()});
-  const user=await window.claude?.use?.('user');
-  if(user&&await user.canEdit()){
-    document.getElementById('imp').hidden=false;
-    const msg=document.getElementById('impMsg');
-    document.getElementById('csv').addEventListener('change',async e=>{
-      const f=e.target.files[0];if(!f)return;
-      try{const d=parse(await f.text());const t=new Date();
-        d.src='Global Forest Watch ('+f.name+')';d.maj=t.toLocaleDateString('fr-CA',{day:'numeric',month:'long',year:'numeric'});
-        await ref.set(d);msg.textContent=`Importé : ${d.ans.length} années.`}
-      catch(err){msg.textContent='Import impossible : '+err.message}
-      e.target.value='';
+  row.push(cell.trim()); if (row.some(v=>v!=='')) rows.push(row);
+  if (rows.length < 2) throw new Error('Le fichier ne contient pas assez de lignes.');
+  const headers = rows[0].map(v=>v.toLowerCase().replace(/\s+/g,'_'));
+  const thresholdIndex = headers.findIndex(v=>/threshold|seuil/.test(v));
+  const totals = new Map();
+  const wide = headers.map((header,index)=> { const m=header.match(/loss.*?(19|20)(\d\d)$/); return m ? [index,Number(m[1]+m[2])] : null; }).filter(Boolean);
+  const keep = r => thresholdIndex < 0 || !r[thresholdIndex] || Number(String(r[thresholdIndex]).replace(',','.')) === 30;
+  if (wide.length >= 3) {
+    rows.slice(1).filter(keep).forEach(r=>wide.forEach(([index,year])=>{
+      const value=Number(String(r[index]||'').replace(',','.'));
+      if (Number.isFinite(value)) totals.set(year,(totals.get(year)||0)+value);
+    }));
+  } else {
+    const yearIndex = headers.findIndex(v=>/year|annee|année/.test(v));
+    const valueIndex = headers.findIndex((v,i)=>i!==yearIndex && /(loss|perte)/.test(v) && /(ha|area|surface)/.test(v));
+    if (yearIndex < 0 || valueIndex < 0) throw new Error('Colonnes année et perte en hectares introuvables.');
+    rows.slice(1).filter(keep).forEach(r=>{
+      const year=Number(r[yearIndex]), value=Number(String(r[valueIndex]||'').replace(',','.'));
+      if (year > 1990 && Number.isFinite(value)) totals.set(year,(totals.get(year)||0)+value);
     });
   }
-})();
+  const years=[...totals.keys()].sort((a,b)=>a-b);
+  if (!years.length) throw new Error('Aucune observation annuelle exploitable.');
+  return {ans:years, ha:years.map(y=>totals.get(y))};
 }
+const status = document.getElementById('dStatus');
+const chart = document.getElementById('chart');
+const meta = document.getElementById('dMeta');
+function renderChart(data, localOnly=false) {
+  chart.textContent = '';
+  if (!data || !data.ans?.length) return;
+  const width = Math.max(chart.clientWidth, 320), height = 250, left=52, right=12, top=12, bottom=35;
+  const max = Math.max(...data.ha, 1), step=(width-left-right)/data.ans.length;
+  const root=el('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':'Graphique des hectares de perte annuelle de couvert arboré'});
+  [0,.5,1].forEach(f=>{
+    const y=top+(height-top-bottom)*(1-f);
+    root.append(el('line',{x1:left,x2:width-right,y1:y,y2:y,stroke:'#dce3dc','stroke-width':1}));
+    const label=el('text',{x:left-8,y:y+4,'text-anchor':'end'}); label.textContent=Math.round(max*f).toLocaleString('fr-CA'); root.append(label);
+  });
+  data.ans.forEach((year,index)=>{
+    const value=Number(data.ha[index])||0, barH=(height-top-bottom)*value/max;
+    const rect=el('rect',{class:'bar',x:left+index*step+Math.max(1,step*.12),y:height-bottom-barH,width:Math.max(1,step*.76),height:Math.max(0,barH),rx:2});
+    const title=el('title'); title.textContent=`${year} : ${Math.round(value).toLocaleString('fr-CA')} ha`; rect.append(title); root.append(rect);
+    if (data.ans.length <= 12 || index % Math.ceil(data.ans.length/8) === 0 || index === data.ans.length-1) {
+      const label=el('text',{x:left+index*step+step/2,y:height-9,'text-anchor':'middle'}); label.textContent=String(year); root.append(label);
+    }
+  });
+  chart.append(root);
+  const total=data.ha.reduce((a,b)=>a+(Number(b)||0),0);
+  status.textContent = localOnly ? 'Aperçu local uniquement' : 'Données chargées';
+  meta.textContent = `${data.ans[0]}–${data.ans[data.ans.length-1]} · total affiché : ${Math.round(total).toLocaleString('fr-CA')} ha. ${localOnly ? 'Ces données restent dans ce navigateur et ne sont pas publiées.' : `Source : ${data.src||'Global Forest Watch'}${data.maj?' · mise à jour : '+data.maj:''}.`}`;
+}
+const csvInput=document.getElementById('csv');
+const importMsg=document.getElementById('impMsg');
+csvInput.addEventListener('change', async event => {
+  const file=event.target.files?.[0]; if (!file) return;
+  try { const parsed=parseCSV(await file.text()); renderChart(parsed,true); importMsg.textContent=`Fichier lu : ${file.name} (${parsed.ans.length} années). Pour publier la série, préparer et valider un donnees.json avec ses métadonnées.`; }
+  catch(error) { status.textContent='Import non interprété'; importMsg.textContent=error.message; }
+  event.target.value='';
+});
+(async()=>{
+  try {
+    const response=await fetch('donnees.json',{cache:'no-store'});
+    if (!response.ok) return;
+    const data=await response.json();
+    if (Array.isArray(data.ans) && Array.isArray(data.ha) && data.ans.length === data.ha.length) renderChart(data,false);
+  } catch (_) { /* En ouverture file:// ou sans données, conserver le message explicite. */ }
+})();
+draw();
+})();
