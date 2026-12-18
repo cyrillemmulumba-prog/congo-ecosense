@@ -1,0 +1,48 @@
+{
+  "project": "Congo EcoSense",
+  "focus_area": "Ngandajika, Lomami, République démocratique du Congo",
+  "generated_on": "2026-12-18",
+  "sources": [
+    {
+      "id": "inera-weather-archives",
+      "title": "Daily and Sub-daily Temperature and Daily Precipitation Records from 37 INERA stations across the Democratic Republic of the Congo",
+      "provider": "INERA / Vrije Universiteit Brussel et collaborateurs",
+      "published": "2026-02-27",
+      "version": "1.0",
+      "doi": "10.5281/zenodo.18770063",
+      "url": "https://doi.org/10.5281/zenodo.18770063",
+      "license": "CC BY 4.0",
+      "network_period": "Post-1960 INERA records: mostly 1960 to the 1990s, a few stations into the early 2000s; pre-1960 INEAC archives (some from 1908) are held in Belgium",
+      "station_of_interest": "Gandajika",
+      "station_presence_evidence": "Gandajika (6°45′S, 23°57′E) is named in figure captions E3(a), F3(a) and G3(a) of the study; presence and period in the Zenodo files still to be confirmed from the metadata workbook.",
+      "variables_network": [
+        "daily maximum temperature",
+        "daily minimum temperature",
+        "daily mean temperature",
+        "daily precipitation",
+        "sub-daily temperature readings"
+      ],
+      "status": "published_source_identified_station_specific_extraction_pending",
+      "caveat": "Do not attribute the network-wide date range or network-level QA metrics to Gandajika without inspecting the station metadata and individual records.",
+      "study": {
+        "citation": "Muheki et al. (2026), Earth Syst. Dynam., 17, 1455–1511",
+        "doi": "10.5194/esd-17-1455-2026",
+        "status": "peer-reviewed article, published 2026-10-12"
+      }
+    },
+    {
+      "id": "chirps-v3-monthly-africa",
+      "title": "Climate Hazards Center Infrared Precipitation with Stations (CHIRPS v3), monthly Africa GeoTIFF",
+      "provider": "Climate Hazards Center, University of California Santa Barbara",
+      "version": "3.0",
+      "doi": "10.15780/G2JQ0P",
+      "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/africa/tifs/",
+      "documentation": "https://www.chc.ucsb.edu/data/chirps3",
+      "license": "CC BY 4.0",
+      "period": "1981 to near-present; final product availability is updated monthly",
+      "resolution": "0.05 degree grid",
+      "status": "public_source_available_spatial_extraction_pending",
+      "caveat": "A territorial mean must be extracted from the raster using a versioned Ngandajika boundary. CHIRPS is a gridded estimate, not a local rain-gauge measurement."
+    }
+  ]
+}

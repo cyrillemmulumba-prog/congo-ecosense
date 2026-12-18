@@ -1,0 +1,8 @@
+/* Styles complémentaires de la page Observatoire */
+.obs-two-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#chirpsChart svg { display: block; width: 100%; height: auto; margin-top: 14px; }
+#chirpsChart text { font-family: inherit; }
+.local-data-note { font-size: 13px; color: var(--muted); }
+@media (max-width: 680px) {
+  .obs-two-grid { grid-template-columns: 1fr; }
+}
