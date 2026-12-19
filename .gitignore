@@ -34,3 +34,6 @@ playwright/
 .DS_Store
 Thumbs.db
 
+
+# Outils locaux de Claude Code (skills) : jamais publiés
+.claude/
