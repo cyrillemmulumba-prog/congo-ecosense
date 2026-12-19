@@ -219,3 +219,8 @@ tr:last-child td { border-bottom: 0; }
 
 .page-hero .eyebrow { color: var(--lime); }
 .page-hero .eyebrow::before { background: var(--lime); }
+.porteur-bio { display: flex; gap: 28px; align-items: center; margin: 0 0 12px; }
+.porteur-bio picture { flex: 0 0 auto; }
+.porteur-portrait { display: block; width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 4px solid var(--paper); box-shadow: var(--shadow); background: var(--forest-soft); }
+.porteur-bio h2 { margin-top: 0; }
+@media (max-width: 680px) { .porteur-bio { flex-direction: column; align-items: flex-start; gap: 18px; } .porteur-portrait { width: 150px; height: 150px; } }
